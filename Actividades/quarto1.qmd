@@ -1,0 +1,451 @@
+---
+title: Primer documento en Quarto
+autor: Sol Astengo
+number-sections: true
+---
+
+# Incluir imagen
+
+![](imagen.jpeg)
+
+# Chunck con código de R
+
+```{r}
+library(ggplot2) 
+mpg <- mpg 
+ggplot(mpg, aes(hwy, cty), width = 5, height = 5) + geom_point()+theme(aspect.ratio = 1)
+```
+
+# Incluir una tabla
+
+```{r}
+library(xtable)
+library(knitr)
+tabla <- mpg[1:5, 1:5]
+kable(tabla, format = "markdown")
+```
+
+# Ejercicios 1,2 y 3
+```{r}
+x <- c(3, 2, 2, 4, 5)
+y <- c(1, 6, 5, 5, 9)
+x1 <- c("bueno", "muy bueno", "excelente", "bueno")
+x2 <- c(2, 5, 9)
+y2 <- c(6, 5, 8)
+x3 <- c(2, 5, '-', 5, 3, '-')
+y3 <- c(3,8,5,8,7,4)
+x4 <- c(8, 6, 22, 1, 0, -2, -45)
+```
+
+## Actividad 1
+
+### Ej 2
+
+#### 1
+
+```{r}
+length(x)
+length(y)
+```
+
+#### 2
+
+```{r}
+z <- 2*x[1] + 3*x[4] + 5*(y[2]^1/2)
+z
+```
+
+#### 3
+
+```{r}
+sum(y)
+sum((y)^2)
+(sum(y))^2
+sum(y)^x
+```
+
+#### 4
+
+```{r}
+mean(x)
+mean(y)
+median(x)
+median(y)
+```
+
+#### 5
+
+```{r}
+idx <- x==y
+sum(x[idx]*y[idx])
+```
+
+### Ej 3
+
+#### 1
+
+```{r}
+listaa <- list(1,2,3,4)
+```
+
+#### 2
+
+```{r}
+lista <- list("a")
+```
+
+#### 3
+
+```{r}
+lista <- list("a", "b", "c", "d")
+```
+
+#### 4
+
+```{r}
+lista <- list(TRUE, FALSE, FALSE)
+```
+
+#### 5
+
+```{r}
+lista1 <- list(1000)
+```
+
+#### 6
+
+```{r}
+lista[[3]]
+```
+
+#### 7
+
+```{r}
+(listaa[[1]][3])*8
+```
+
+#### 8
+
+```{r}
+listaa[[4]][2]
+```
+
+### Ej 4
+
+#### 1
+
+```{r}
+new_x <- as.factor(x1)
+```
+
+#### 2
+
+```{r}
+new_xx <- ordered(new_x, levels = c("excelente", "muy bueno", "bueno", "malo"))
+```
+
+#### 3
+
+```{r}
+relevel(new_x, ref = "excelente")
+```
+
+#### 4
+
+```{r}
+order_x <- factor(x1, levels = rev(c("malo", "bueno", "muy bueno", "excelente")), labels = c("e", "mb", "b", "m"))
+```
+
+### Ej 5
+
+#### 1
+
+```{r}
+M <- matrix(1:25, ncol = 5, nrow = 5)
+M <- t(M)
+J <- matrix(1:25, ncol = 5, nrow = 5)
+```
+
+#### 2
+
+```{r}
+M + J
+M*J
+J*M
+```
+
+#### 3
+
+```{r}
+Z <- matrix(data = M, nrow = dim(M)[1]*dim(M)[2])[1:10]
+diag(Z%*%t(Z))
+```
+
+### Ej 6
+
+#### 1
+
+```{r}
+Sexo <- c("M", "F", "F", "M","M")
+Sexo <- factor(Sexo)
+Color_de_pelo <- list("Rubio", "Castaño", "Negro", "Pelirrojo", "castaño")
+Color_de_pelo <- c("Rubio", "Castaño", "Negro", "Pelirrojo", "castaño")
+Color_de_pelo <- factor(Color_de_pelo)
+Edad <- c(21, 32, 43, 26, 39) 
+Peso_en_kg <- c(77.5, 63.5, 68.8, 79.2, 75.6)
+df <- data.frame(Sexo, Color_de_pelo, Edad, Peso_en_kg)
+```
+
+#### 2
+
+```{r}
+str(df)
+```
+
+#### 3
+
+```{r}
+altura_cm <- c(173.4, 162.1, 167.3,179.1, 174.2)
+df2 <- cbind(df, altura_cm)
+```
+
+#### 4
+
+```{r}
+adicional <- c("F", "Negro", 28, 53)
+df <- rbind(adicional, df)
+```
+
+#### 5 Se agregó una nueva fila al data frame "df" con los datos que se nos propocionó. ####6
+
+```{r}
+which.max(df$Edad)
+```
+
+## Actividad 2
+
+### Ej 1
+
+#### 1
+
+```{r}
+A <- matrix(1:20, ncol = 4, nrow = 5)
+B <- matrix(1:8, ncol = 2, nrow = 4)
+```
+
+#### 2
+
+```{r}
+A%*%B
+```
+
+#### 3
+
+```{r}
+C <- matrix(1:8, ncol = 2, nrow = 4)
+B*C
+```
+
+#### 4
+
+```{r}
+cbind(t(A),B)
+```
+
+### Ej 2
+
+####1
+
+```{r}
+for (i in 1:length(x2)){
+  print (x2[i]/y2[i])
+}
+```
+
+#### 2
+
+```{r}
+for (i in 1:length(x3)) {
+  if (!is.na(x3[i]) && x3[i] == "-") {
+    x3[i] <- NA
+  }
+}
+```
+
+#### 3
+
+```{r}
+for (i in 1:length(y3))
+   if (y3[i] %% 2 != 0) y3[i] <- 0
+```
+
+#### 4
+
+```{r}
+i <- 1
+   n <- 1
+ repeat {
+    while(i <= 10000)
+    { i <- i * n
+    n <- n + 1
+    }
+    break
+ }
+```
+
+Multiplicando de esta forma hasta el numero 8 pasaremos el 10000, con una cantidad de 40320 ####5
+
+```{r}
+for (i in 1:length(x2)){
+  print (x2/y2)
+  } 
+
+for (i in 1:length(x3)) {
+  if (!is.na(x3[i]) && x3[i] == "-") {
+    x3[i] <- NA
+  }
+}
+
+for (i in 1:length(y3))
+  if (y3[i] %% 2 != 0) y3 <- 0
+```
+
+### Ej 3
+
+#### 1
+
+```{r}
+miMedia <- function(x) {
+              if (class(x) == "numeric") {
+                return (sum(x)/length(x)) } 
+                 else { 
+                    print("El no es numerico")
+                 }
+     }
+all.equal(mean(x), miMedia(x))
+```
+
+#### 2
+
+```{r}
+miVarianza<- function(x) {
+   res = c()
+   if (class(x) == "numeric") {
+      for (i in 1:length(x)) {
+         res[i] = (x[i]-miMedia(x))^2
+      } 
+   } else { 
+      print("El no es numerico")
+   }
+   return((sum(res))/(length(x)-1))
+}
+```
+
+Otra opcion es:
+
+```{r}
+miVarianza <- function(x) {
+   if (class(x) == "numeric") {
+      media = miMedia(x)
+      
+      sum((x-media)^2)/(length(x)-1)
+      
+   } else {
+      stop("El vector no es numerico")
+   }
+}
+```
+
+## Actividad 3
+
+### Ej 1
+
+```{r}
+y4 <- c()
+for (i in 1:length(x4)) {
+   if ((x4[i]) <= 0) {
+      y4[i] <- 0
+   }
+   else { 
+      y4[i] <- 1 
+   }
+}
+```
+
+### Ej 2
+
+#### 1
+
+```{r}
+i <- 1
+n <- 1
+repeat {
+   while(i <= 10000)
+   { i <- i * n
+   n <- n + 1
+   }
+   break
+}
+```
+
+#### 2 Se rompe :(
+
+### Ej 3
+
+#### 1
+
+```{r}
+data(Nile)
+```
+
+#### 2
+
+```{r}
+rng <- function(x) {
+   max(x) - min(x)
+}
+rng(Nile)
+```
+
+#### 3
+
+```{r}
+mayor_a <- function(x,d) {
+   v <- c()
+   for (i in 1:length(x))
+      if (x[i] > d) {
+         v <- c(v, x[i])
+      }
+   print(length(v))
+} 
+```
+
+#### 4
+
+```{r}
+n0 <- function(x) {
+   v <- c()
+   for (i in 1:length(x)) 
+      if (x[i] == 0) {
+         v <- c(v, x[i])
+      }
+   print(length(v))
+}
+```
+
+### Ej 4
+
+```{r}
+sumar_si <- function(x) {
+   suma <- 0
+   if (length(x) < 5) {
+      suma <- 0
+   }
+   else {
+      for (i in 1:5) {
+         suma = suma + x[i]
+      }
+   }
+   print(suma)
+}
+```
