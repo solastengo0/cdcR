@@ -1,0 +1,14 @@
+---
+title: "Actividad 6"
+author: "Sol Astengo"
+format: html
+editor: visual
+number-sections: true
+---
+
+# Ejercicio 1
+## 1
+```{r}
+ggplot(mpg, aes(hwy, cty)) + geom_point() + theme(aspect.ratio = 1)
+```
+
