@@ -1,0 +1,372 @@
+---
+title: "Tarea 1"
+author: "Sol Astengo (54754106)"
+format: pdf
+editor: visual
+number-sections: true
+---
+
+# Ejercicio 1
+
+## 1
+
+```{r}
+h <- c(1,2,3,4)
+u <- matrix(1:12, ncol = 3, nrow = 4)
+palabra <- "chau"
+fechas <- seq(as.Date("2021-01-01"), as.Date("2021-12-30"), by = "day")
+lista_t1 <- list(h,u,palabra,fechas)
+```
+
+## 2 {#section-1}
+
+```{r}
+u[1,3]
+```
+
+## 3
+
+lista_t1\[[2](#section-1)\]\[\] \<- 0 : Convierte todos los elementos del segundo objeto en ceros.
+
+lista_t1\[[2](#section-1)\] \<- 0 : Convierte el segundo elemento en un cero.
+
+# Ejercicio 2
+
+## 1
+
+```{r}
+A <- matrix(1:12, ncol = 3, nrow = 4)
+B <- matrix(1:8, ncol = 2, nrow = 4) 
+```
+
+## 2
+
+```{r}
+A[,1]*B[,2]
+```
+
+## 3
+
+```{r}
+D <- t(A)%*%B
+D[c(1,3), 2]
+```
+
+## 4
+
+```{r}
+C <- cbind(A,B)
+```
+
+```{r}
+attributes(C)
+```
+
+```{r}
+nombres_filas <- c("fila_1", "fila_2", "fila_3", "fila_4")
+nombres_columnas <- c("columna_1", "columna_2", "columna_3", "columna_4", "columna_5")
+rownames(C) <- nombres_filas
+colnames(C) <- nombres_columnas
+attributes(C)
+```
+
+```{r}
+nombres_a_matriz <- function(matriz) {
+  nombres_filas <- paste("fila", 1:nrow(matriz), sep = "_")
+  nombres_columnas <- paste("columna", 1:ncol(matriz), sep = "_")
+  rownames(matriz) <- nombres_filas
+  colnames(matriz) <- nombres_columnas
+  matriz
+}
+```
+
+# Ejercicio 3
+
+## 1
+
+Ifelse es una funcion que evalua si una condición es verdadera o no y en ambos casos ejecuta una accion. Es decir si la condición se cumple sucede la primera acción detallada y si no se cumple se realiza la segunda.
+
+## 2
+
+```{r}
+x <- c(8, 6, 22, 1, 0, -2, -45)
+x <- ifelse(x > 0, 1, 0)
+x
+```
+
+## 3
+
+Al ser ifelse() una función vectorizada puede recorer el vector x y remplazar cada uno de los números, según si estos cumplen o no la condición.
+
+## 4
+
+Un while loop se utiliza cuando queremos repetir una acción hasta que cierta condición no se cumpla más. La diferencia con un for loop es que en este determinamos antes de comenzar la acción cuantas repeticiones de esta queremos. La estructura de un while loop es la siguiente
+
+```{r}
+# while(condición){
+# Accion a ejecutar mientras la condicion se verifique
+# }
+```
+
+## 5
+
+```{r}
+x <- c(1,2,3)
+suma <- 0
+i <- 1
+while(i < 6){
+suma = suma + x
+i <- i + 1
+}
+suma
+```
+
+```{r}
+x <- c(1,2,3)
+suma1 <- 0
+i <- 1
+if (length(x) <= 5){
+  for (a in 1:length(x)){
+    suma1 = suma1 + x[a]
+  }
+} else {
+  while(i < 6){
+suma1 = suma1 + x[i]
+i <- i + 1
+ }
+}
+suma1
+```
+
+```{r}
+all.equal(suma,suma1)
+```
+
+Ambos resultados no son iguales ya que en uno de ellos estamos sumando el vector x, y en el otro sumamos los primeros 5 elementos del vector.
+
+# Ejercicio 4
+
+```{r}
+f1 <- factor(letters)
+```
+
+```{r}
+levels(f1) <- rev(levels(f1))
+f2 <- rev(factor(letters))
+f3 <- factor(letters, levels = rev(letters))
+```
+
+La primera parte del código toma los niveles del factor f1 y los invierte, es decir si antes estaban ordenados de la 'a' a la 'z' ahora estaran de la 'z' a la 'a', y tambien invierte el orden de los elementos de este.
+
+La segunda parte del codigo hace lo mismo, con rev() invierte los elementos de un factor creado a partir del vector letters, el cual es un vector predeterminado de R (las letras del abecedario en minuscula), pero los niveles se mantienen ordenados alfabeticamente.
+
+Por ultimo, f3 contendrá un factor con todas las letras del abecedario ordenadas de la 'a' a la 'z', pero los niveles del factor estaran en sentido contrario, es decir de la 'z' a la 'a'.
+
+f1 y f2 comparten el orden de los elementos, y f1 y f3 comparten el orden de los niveles.
+
+# Ejercicio 5
+
+## 1
+
+w, m y z son de tipo caracter e y es de tipo integer.
+
+## 2
+
+```{r}
+w <- c(29, 1L, "22020202", "1")
+m <- c("22+3", 33, NA)
+y <- c(seq(3:25), 10L)
+z <- paste(seq(3:25), 10L)
+lista <- list(w,m,y,z)
+```
+
+## 3
+
+Usando la función as.numeric() convertimos un vector de cualquier clase a uno numerico, el cual si podremos sumar. Pero si usamos tal función en un vector que contenga unicamente palabras nos devolvera un vector de NA, si sumamos este vector convertido a númerico nos dará NA, junto con un mensaje de advertencia.
+
+Si convertimos los vectores creados en el apartado anterior a vectores numericos resultaría de esta forma
+
+```{r}
+as.numeric(w)
+```
+
+```{r}
+as.numeric(m)
+```
+
+```{r}
+as.numeric(y)
+```
+
+```{r}
+as.numeric(z)
+```
+
+Vemos que aunque w sea un vector tipo caracter, no hay problema al convertirlo en númerico porque sus elementos son números entre comillas, tampoco vemos complicaciones con el vector y, el cual es de tipo integer. Por otro lado cuando se trata de una operación de números entre comillas, R nos devuelve NA, y cuando se trata de una secuencia de numeros concatenada con un elemento de tipo integer, obtenemos un vector de NA's. Es decir en w e y nos encontramos con el caso A, en z nos encontramos en el caso B, y en m vemos una mezcla de ambos casos.
+
+```{r}
+suma_vect <- function(a){
+  suma <- 0
+  if (is.numeric(a)) {
+    for (i in 1:length(a)){
+      if (!is.na(a[i])) { ## agregamos este if con el fin de que si sumamos un vector con numeros y NA's, la funcion ignore los NA's y sume los numeros
+      suma <- suma + a[i]
+      }
+    }
+    return(suma)
+  } 
+  else if(all(!is.na(as.numeric(a)))) {
+    a <- as.numeric(a)
+    for (i in 1:length(a)){
+      if (!is.na(a[i])) { 
+      suma <- suma + a[i]
+      }
+    }
+    return(suma)
+  } # De esta forma cubrimos los casos que pertenecen a la primera opción
+  else if(all(is.na(tryCatch(as.numeric(a), warning = function(j) { message("Los elementos del vector no pueden convertirse en numeros"); NA})))){
+    tabla_frecuencias <- table(a)
+    print("No puedo sumar eso :(, pero te hice una tabla de frecuencias :D")
+    print(tabla_frecuencias)
+  } # Así cubrimos los casos en donde hay una perdida total de información cuando se convierte el vector a numerico
+  else {
+    for (i in 1:length(a)) {
+    a <- tryCatch(as.numeric(a), warning = function(j) { message("Algunos elementos no pueden convertise en numericos, pero puedo sumar los que si se convierten"); NA})
+    if (!is.na(a[i])) {
+      suma <- suma + a[i]
+    }
+  }
+  return(suma)
+  } # Recorriendo el vector (convertido en numerico) y consultando si cada elemento es o no NA, podemos completar los casos en donde se pierde algo de info.
+}
+```
+
+## 4
+```{r}
+lapply(lista, suma_vect)
+```
+## 5
+Definimos x e y
+```{r}
+x <- c(4, 3, 2, 1)
+y <- 4:1
+```
+
+Si consultamos la clase de ambos vectores daremos con la diferencia entre ellos dos.
+```{r}
+class(x)
+class(y)
+```
+Vemos que x es numeric e y es integer.
+
+# Ejercicio 6
+
+## 1
+Los factores nos ayudan a la hora de trabajar con categorías con las cuales clasificaremos datos. Son utiles cuando sabamos los valores que pueden llegar a tomar los datos, incluso si no disponemos de estos.
+Existen algunos inconventientes que pueden surgir al tratar con factores, cuando realizamos operaciones artimeticas sobre los factores, ya que R trata a los factores como enteros que representan a las categorias, es decir si tenemos 3 categorias como "alto", "bajo", "medio", a cada una se le asgina un numero, y podriamos realizar sumas entre categorias, pero en la realidad no tiene sentido sumar por ejemplo, alto y bajo.
+R tambien puede cometer un error al transformar datos a numeros sin que se lo pidamos, esto puede es posible al importar datos, que deberian ser tratados como factores y terminan siendo numericos. 
+
+## 2
+```{r}
+x <-
+factor(
+c( 
+"a lto",
+" b a j o ",
+"med i o",
+"alt o",
+"muy alto",
+"bajo",
+"medio",
+"alto",
+"ALTO ",
+" MEDIO",
+"BAJO ",
+"MUY_ ALTO ",
+"muy muy muy alto",
+"no se que contestar",
+"Alto",
+"Ni idea",
+" muy alto ",
+"alto, creo",
+"Bajo ",
+"_______M ______",
+"GU AU ",
+"GOL",
+"MUY BAJO!!!",
+  "MUY BAJO ",
+"MuY AlTo",
+"Me parece que alto",
+"demasiado bajo"
+)
+)
+```
+
+### 1
+```{r}
+x <- tolower(x)
+```
+### 2
+```{r}
+x <- gsub(pattern = " ", replacement = "", x = x)
+x <- gsub(pattern = "_|muy|!", replacement = "", x = x)
+xx <- factor (x[x %in% c("alto", "medio", "bajo")],
+              levels = c("bajo", "medio", "alto"), 
+              ordered = TRUE,
+              labels = c("B", "M", "A")
+              )
+```
+### 3
+```{r}
+data.frame(table(xx))
+```
+
+
+## 3
+
+# Ejercicio 7
+## 1
+```{r}
+str(Pima)
+```
+De esta forma observamos que el data frame tien 9 columnas con 768 filas cada una, cada uno de los elemmentos de estas columnas son numeros, es decir el data frame tiene variables numericas.
+Haciendo 
+```{r}
+anyNA(Pima)
+```
+vemos si existe al menos un valor faltante en el data frame. Como este devuelve false, comprobamos que no hay valores faltantes. 
+
+## 2
+### 2.1
+```{r}
+StandardScaler <- function(x) {
+  z <- (x - mean(x)) / sd(x)
+  return(z)
+}
+StandardScaler(Pima$pregnant)
+```
+
+### 2.2
+```{r}
+MinMaxScaler <- function(x, a, b) {
+ z <- ((x - min(x))/max(x) - min(x)) * (b-a) + a
+ return(z)
+}
+MinMaxScaler(Pima$pregnant, 0,1)
+```
+
+## 3
+```{r}
+standardscaler_df <- function(x) {
+  resultados <- lapply(x, StandardScaler)
+  return(as.data.frame(resultados))
+}
+```
+
+```{r}
+minmaxscaler_df <- function(x, a, b) {
+  resultados <- lapply(x, MinMaxScaler, a, b)
+  return(as.data.frame(resultados))
+}
+```
+
