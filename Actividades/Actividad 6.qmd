@@ -7,8 +7,42 @@ number-sections: true
 ---
 
 # Ejercicio 1
+
 ## 1
 ```{r}
 ggplot(mpg, aes(hwy, cty)) + geom_point() + theme(aspect.ratio = 1)
+```
+
+## 2
+```{r}
+ggplot(mpg, aes(hwy, cty, color = class)) + geom_point(size = 2) + theme(aspect.ratio = 1) + labs(x = "Millas por galon en carretera", y = "Millas por galon en ciudad", title = "Rendimiento de combustible", color = "Vehículo")
+```
+
+# Ejercicio 2
+## 1
+```{r}
+ggplot(mpg, aes(hwy, cty)) + geom_point(size = 3, alpha = 1/3) + theme(aspect.ratio = 1) + labs(x = "Millas por galon en carretera", y = "Millas por galon en ciudad", title = "Rendimiento de combustible")
+```
+## 2
+```{r}
+ggplot(mpg, aes(hwy, cty)) + geom_jitter(size = 2.2, alpha = 1/3) + theme(aspect.ratio = 1) + labs(x = "Millas por galon en carretera", y = "Millas por galon en ciudad", title = "Rendimiento de combustible")
+```
+## 3
+La segunda opcion me parece mejor ya que se visualizan mas cantidad de datos, y con la ayuda de las transparencias vemos si hay datos agraupados o no.
+
+# Ejercicio 3
+## 1
+```{r}
+ggplot(mpg, aes(hwy, cty, color = class)) + geom_jitter(size = 2.5, alpha = 1/3) + theme(aspect.ratio = 1) + labs(x = "Millas por galon en carretera", y = "Millas por galon en ciudad", title = "Rendimiento de combustible", color = "Vehículo")
+```
+
+## 2
+```{r}
+ggplot(mpg, aes(hwy, cty, color = class)) + geom_jitter(size = 2.5, alpha = 1/3) + theme(aspect.ratio = 1) + labs(x = "Millas por galon en carretera", y = "Millas por galon en ciudad", title = "Rendimiento de combustible", color = "Vehículo") + scale_color_brewer(palette = "Dark2")
+```
+
+## 3
+```{r}
+ ggplot(mpg, aes(hwy, cty, color = class)) + geom_jitter(size = 2.5, alpha = 1/3) + theme(aspect.ratio = 1) + labs(x = "Millas por galon en carretera", y = "Millas por galon en ciudad", title = "Rendimiento de combustible", color = "Vehículo") + scale_color_brewer(palette = "Dark2") + facet_wrap(~ class, ncol = 3)
 ```
 
