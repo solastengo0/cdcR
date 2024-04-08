@@ -1,0 +1,20 @@
+---
+title: "Actividad 7"
+author: "Sol Astengo"
+format: html
+editor: visual
+---
+
+# Ejercicio 1
+## 1
+```{r}
+ggplot(data = propina, aes(x = total,y = propina, color = cantidad)) +
+  geom_point(color = "#155888", size = 3)
+```
+## 2
+```{r}
+ggplot(data = propina, 
+       aes(x = total,y = propina) +
+         geom_point( aes(colour = cantidad)) +
+         scale_color_continuous()
+```
