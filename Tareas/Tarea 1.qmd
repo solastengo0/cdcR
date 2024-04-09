@@ -30,6 +30,11 @@ lista_t1\[[2](#section-1)\]\[\] \<- 0 : Convierte todos los elementos del segund
 
 lista_t1\[[2](#section-1)\] \<- 0 : Convierte el segundo elemento en un cero.
 
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 1:}
+¡Excelente! 10/10.
+\end{minipage}}
+
 # Ejercicio 2
 
 ## 1
@@ -79,6 +84,11 @@ nombres_a_matriz <- function(matriz) {
   matriz
 }
 ```
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 2:}
+¡Excelente! Te faltaba un pqueño paso para hacer el ejercicio extra. 10/10.
+\end{minipage}}
 
 # Ejercicio 3
 
@@ -139,11 +149,20 @@ i <- i + 1
 suma1
 ```
 
+\fbox{\begin{minipage}{45em}
+La implementación no es vectorizada.
+\end{minipage}}
+
 ```{r}
 all.equal(suma,suma1)
 ```
 
 Ambos resultados no son iguales ya que en uno de ellos estamos sumando el vector x, y en el otro sumamos los primeros 5 elementos del vector.
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 3:}
+Revisa la solución, te falto implementar la lógica en forma vectorizada. 5/10.
+\end{minipage}}
 
 # Ejercicio 4
 
@@ -164,6 +183,11 @@ La segunda parte del codigo hace lo mismo, con rev() invierte los elementos de u
 Por ultimo, f3 contendrá un factor con todas las letras del abecedario ordenadas de la 'a' a la 'z', pero los niveles del factor estaran en sentido contrario, es decir de la 'z' a la 'a'.
 
 f1 y f2 comparten el orden de los elementos, y f1 y f3 comparten el orden de los niveles.
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 4:}
+¡Buena explicación! 10/10.
+\end{minipage}}
 
 # Ejercicio 5
 
@@ -242,6 +266,10 @@ suma_vect <- function(a){
 }
 ```
 
+\fbox{\begin{minipage}{45em}
+La forma de implementar el trycatch esta bien, mira la solución para ver como implementar todo esto de forma vectorizada, la función sum y is.na puede ser de utilidad :). 
+\end{minipage}}
+
 ## 4
 ```{r}
 lapply(lista, suma_vect)
@@ -261,6 +289,11 @@ class(x)
 class(y)
 ```
 Vemos que x es numeric e y es integer.
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 5:}
+¡Excelente! Revisa la solución para ver la implementación vectorizada. 20/20.
+\end{minipage}}
 
 # Ejercicio 6
 
@@ -325,9 +358,16 @@ xx <- factor (x[x %in% c("alto", "medio", "bajo")],
 data.frame(table(xx))
 ```
 
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 6:}
+¡Buen trabajo! 20/20. Mira la solución para ver como hacerlo con expresiones regulares.
+\end{minipage}}
+
 # Ejercicio 7
 ## 1
 ```{r}
+Pima <- read.csv(here::here('Datos','Pima.csv'))
 str(Pima)
 ```
 De esta forma observamos que el data frame tien 9 columnas con 768 filas cada una, cada uno de los elemmentos de estas columnas son numeros, es decir el data frame tiene variables numericas.
@@ -352,6 +392,7 @@ StandardScaler(Pima$pregnant)
 MinMaxScaler <- function(x, a, b) {
  z <- ((x - min(x))/max(x) - min(x)) * (b-a) + a
  return(z)
+}
 ```
 
 ## 3
@@ -369,3 +410,15 @@ minmaxscaler_df <- function(x, a, b) {
   return(as.data.frame(resultados))
 }
 ```
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 7:}
+¡Excelente! 20/20.
+\end{minipage}}
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen tarea:}
+¡Buen trabajo! Revisa los comentarios y seguí así!. Pude reproducir todos tus resultados, compilar el documento y tu github esta ordenado por esto tenes 5 puntos adicionales. En total tenes 100/100
+\end{minipage}}
+
+
