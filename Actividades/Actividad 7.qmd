@@ -48,6 +48,7 @@ ggplot(data = propina,
 ```
 
 ## 5
+
 ```{r}
 ggplot(data = propina, 
        aes(x = total,y = propina)) +
@@ -61,7 +62,9 @@ ggplot(data = propina,
          legend.title = element_text(size = 7, color = "gray"),
          legend.text = element_text(size = 12 , color = "black"))
 ```
+
 ## 6
+
 ```{r}
 ggplot(data = propina, 
        aes(x = total, y = propina)) +
@@ -77,7 +80,9 @@ ggplot(data = propina,
 ```
 
 # Ejercicio 2
+
 ## 1
+
 ```{r}
 ggplot(data = propina, 
        aes(x = total,y = propina)) +
@@ -94,6 +99,7 @@ ggplot(data = propina,
 ```
 
 ## 2
+
 ```{r}
 ggplot(data = propina, 
        aes(x = total,y = propina)) +
@@ -109,6 +115,7 @@ ggplot(data = propina,
          legend.title = element_text(size = 7, color = "gray"),
          legend.text = element_text(size = 12 , color = "black"))
 ```
+
 ```{r}
 ggplot(data = propina, 
        aes(x = total,y = propina)) +
@@ -124,7 +131,9 @@ ggplot(data = propina,
          legend.title = element_text(size = 7, color = "gray"),
          legend.text = element_text(size = 12 , color = "black"))
 ```
+
 ## 3
+
 ```{r}
 ggplot(data = propina, 
        aes(x = total,y = propina)) +
@@ -140,4 +149,3 @@ ggplot(data = propina,
          legend.title = element_text(size = 7, color = "gray"),
          legend.text = element_text(size = 12 , color = "black"))
 ```
-
