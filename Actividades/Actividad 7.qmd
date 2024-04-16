@@ -6,12 +6,16 @@ editor: visual
 ---
 
 # Ejercicio 1
+
 ## 1
+
 ```{r}
 ggplot(data = propina, aes(x = total,y = propina, color = cantidad)) +
   geom_point(color = "#155888", size = 3)
 ```
+
 ## 2
+
 ```{r}
 ggplot(data = propina, 
        aes(x = total,y = propina)) +
@@ -20,7 +24,9 @@ ggplot(data = propina,
          scale_y_continuous(name = "Propina en dólares") +
          scale_colour_continuous()
 ```
+
 ## 3
+
 ```{r}
 ggplot(data = propina, 
        aes(x = total,y = propina)) +
@@ -29,13 +35,109 @@ ggplot(data = propina,
          scale_y_continuous(name = "Propina en dólares") +
          scale_colour_continuous(name = "Personas")
 ```
+
 ## 4
+
 ```{r}
 ggplot(data = propina, 
        aes(x = total,y = propina)) +
          geom_point( aes(colour = cantidad)) +
-         scale_x_continuous(name = "Total gastado en dólares", limits = c(-5:55), breaks = seq(0, 50, by = 5 ) + 
-         scale_y_continuous(name = "Propina en dólares", limits = c(-1:11), breaks = seq(0, 10, by = 1)) +
+         scale_x_continuous(name = "Total gastado en dólares", limits = c(-5,55), breaks = seq(0, 50, by = 5)) + 
+         scale_y_continuous(name = "Propina en dólares", limits = c(-1,11), breaks = seq(0, 10, by = 1)) +
          scale_colour_continuous(name = "Personas")
+```
+
+## 5
+```{r}
+ggplot(data = propina, 
+       aes(x = total,y = propina)) +
+         geom_point( aes(colour = cantidad)) +
+         scale_x_continuous(name = "Total gastado en dólares", limits = c(-5,55), breaks = seq(0, 50, by = 5)) + 
+         scale_y_continuous(name = "Propina en dólares", limits = c(-1,11), breaks = seq(0, 10, by = 1)) +
+         scale_colour_continuous(name = "Personas") + 
+         theme(legend.position = "bottom",
+         axis.title.x = element_text(size = 20, color = "darkgray"),
+         axis.title.y = element_text(size = 20, color = 'darkgray'),
+         legend.title = element_text(size = 7, color = "gray"),
+         legend.text = element_text(size = 12 , color = "black"))
+```
+## 6
+```{r}
+ggplot(data = propina, 
+       aes(x = total, y = propina)) +
+  geom_point(aes(colour = cantidad)) +
+  scale_x_continuous(name = "Total gastado en dólares", limits = c(-5, 55), breaks = seq(0, 50, by = 5)) + 
+  scale_y_continuous(name = "Propina en dólares", limits = c(-1, 11), breaks = seq(0, 10, by = 1)) +
+  scale_color_paletteer_c(name = "Personas", palette = "viridis::viridis") +  
+  theme(legend.position = "bottom",
+        axis.title.x = element_text(size = 20, color = "darkgray"),
+        axis.title.y = element_text(size = 20, color = 'darkgray'),
+        legend.title = element_text(size = 7, color = "gray"),
+        legend.text = element_text(size = 12 , color = "black"))
+```
+
+# Ejercicio 2
+## 1
+```{r}
+ggplot(data = propina, 
+       aes(x = total,y = propina)) +
+         geom_point( aes(colour = dia)) +
+         scale_x_discrete(name = "Total gastado en dólares", limits = c(-5,55), breaks = seq(0, 50, by = 5)) + 
+         scale_y_discrete(name = "Propina en dólares", limits = c(-1,11), breaks = seq(0, 10, by = 1)) +
+         scale_colour_manual(name = "Dias",
+                      values = c("Do" = "#f77f00", "Ju" = "#d62828", "Vi" = "#2a9d8f", "Sa" = "#e9c46a")) + 
+         theme(legend.position = "bottom",
+         axis.title.x = element_text(size = 20, color = "darkgray"),
+         axis.title.y = element_text(size = 20, color = 'darkgray'),
+         legend.title = element_text(size = 7, color = "gray"),
+         legend.text = element_text(size = 12 , color = "black"))
+```
+
+## 2
+```{r}
+ggplot(data = propina, 
+       aes(x = total,y = propina)) +
+         geom_point( aes(colour = dia)) +
+  geom_smooth(method = "lm", se = FALSE) +
+  scale_x_discrete(name = "Total gastado en dólares", limits = c(-5,55), breaks = seq(0, 50, by = 5)) + 
+         scale_y_discrete(name = "Propina en dólares", limits = c(-1,11), breaks = seq(0, 10, by = 1)) +
+         scale_colour_manual(name = "Dias",
+                      values = c("Do" = "#f77f00", "Ju" = "#d62828", "Vi" = "#2a9d8f", "Sa" = "#e9c46a")) + 
+         theme(legend.position = "bottom",
+         axis.title.x = element_text(size = 20, color = "darkgray"),
+         axis.title.y = element_text(size = 20, color = 'darkgray'),
+         legend.title = element_text(size = 7, color = "gray"),
+         legend.text = element_text(size = 12 , color = "black"))
+```
+```{r}
+ggplot(data = propina, 
+       aes(x = total,y = propina)) +
+         geom_point( aes(colour = dia)) +
+  geom_smooth(method = "lm", se = FALSE, colour = "black") +
+  scale_x_discrete(name = "Total gastado en dólares", limits = c(-5,55), breaks = seq(0, 50, by = 5)) + 
+         scale_y_discrete(name = "Propina en dólares", limits = c(-1,11), breaks = seq(0, 10, by = 1)) +
+         scale_colour_manual(name = "Dias",
+                      values = c("Do" = "#f77f00", "Ju" = "#d62828", "Vi" = "#2a9d8f", "Sa" = "#e9c46a")) + 
+         theme(legend.position = "bottom",
+         axis.title.x = element_text(size = 20, color = "darkgray"),
+         axis.title.y = element_text(size = 20, color = 'darkgray'),
+         legend.title = element_text(size = 7, color = "gray"),
+         legend.text = element_text(size = 12 , color = "black"))
+```
+## 3
+```{r}
+ggplot(data = propina, 
+       aes(x = total,y = propina)) +
+         geom_point( aes(colour = dia)) +
+  geom_smooth(aes(group = dia), method = "lm", se = FALSE, colour = "black") +
+  scale_x_discrete(name = "Total gastado en dólares", limits = c(-5,55), breaks = seq(0, 50, by = 5)) + 
+         scale_y_discrete(name = "Propina en dólares", limits = c(-1,11), breaks = seq(0, 10, by = 1)) +
+         scale_colour_manual(name = "Dias",
+                      values = c("Do" = "#f77f00", "Ju" = "#d62828", "Vi" = "#2a9d8f", "Sa" = "#e9c46a")) + 
+         theme(legend.position = "bottom",
+         axis.title.x = element_text(size = 20, color = "darkgray"),
+         axis.title.y = element_text(size = 20, color = 'darkgray'),
+         legend.title = element_text(size = 7, color = "gray"),
+         legend.text = element_text(size = 12 , color = "black"))
 ```
 
