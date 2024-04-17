@@ -149,3 +149,40 @@ ggplot(data = propina,
          legend.title = element_text(size = 7, color = "gray"),
          legend.text = element_text(size = 12 , color = "black"))
 ```
+
+## 4
+```{r}
+---
+```
+
+# Ejercicio 3
+
+## 1
+```{r}
+ggplot(propina, aes(dia)) +
+  geom_bar()
+```
+
+## 2
+```{r}
+ggplot(propina, aes(dia, fill = dia)) +
+  geom_bar()
+```
+
+## 3 
+```{r}
+propina$dia <- factor(propina$dia)
+propina$dia <- fct_infreq(propina$dia)
+ggplot(propina, aes(dia, fill = dia)) +
+  geom_bar()
+```
+
+## 4
+```{r}
+propina$dia <- factor(propina$dia)
+propina$dia <- fct_infreq(propina$dia)
+ggplot(propina, aes(dia, fill = dia)) +
+  geom_bar() +
+  coord_flip()
+```
+
