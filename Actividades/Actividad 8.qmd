@@ -1,0 +1,40 @@
+---
+title: "Actividad 7"
+author: "Sol Astengo"
+format: html
+editor: visual
+---
+
+#Ejecicio 1
+ 
+## 1
+
+```{r}
+filter(mpg, year == 2008 & hwy > 31 )
+```
+```{r}
+count(filter(mpg, year == 2008 & hwy > 31 ))
+```
+## 2
+```{r}
+filter(mpg, cty == 9 | hwy > 90)
+```
+
+```{r}
+count(filter(mpg, cty == 9 | hwy > 90))
+```
+## 3
+```{r}
+select(mpg, displ, hwy)
+```
+
+## 4
+```{r}
+select(mpg, trans:hwy)
+```
+## 5
+```{r}
+mpg %>% 
+  select(manufacturer, model, year, cyl, cty) %>% 
+  filter(manufacturer == "toyota" & model == "camry")
+```
