@@ -38,3 +38,4 @@ mpg %>%
   select(manufacturer, model, year, cyl, cty) %>% 
   filter(manufacturer == "toyota" & model == "camry")
 ```
+## 6
