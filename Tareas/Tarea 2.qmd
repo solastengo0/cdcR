@@ -1,0 +1,361 @@
+---
+title: "Tarea 2"
+author: "Sol Astengo (54754106)"
+format: html
+editor: visual
+---
+
+```{r}
+install.packages("gapminder")
+library(gapminder)
+install.packages("mpg")
+library(mpg)
+install.packages("ggplot2")
+library(ggplot2)
+install.packages("dplyr")
+library(dplyr)
+install.packages("ggrepel")
+library(ggrepel)
+```
+
+
+# Ejercicio 1
+
+## Parte 1
+### 1 y 2
+```{r}
+ ggplot(mpg, aes(drv, fill = drv)) +
+  geom_bar()
+```
+### 3 
+```{r}
+ggplot(mpg, aes(drv, fill = drv)) +
+  geom_bar() + 
+  ggtitle("Tipo de tren matriz") +
+  scale_x_discrete(name = "Tipo de traccion") + 
+  scale_y_discrete(name = "Cantidad")
+```
+
+### 4
+```{r}
+ggplot(mpg, aes(drv, fill = drv)) +
+  geom_bar() + 
+  ggtitle("Tipo de tren matriz") +
+  scale_x_discrete(name = "Tipo de traccion") + 
+  scale_y_discrete(name = "Cantidad") +
+  scale_fill_brewer(palette = "Set2")
+```
+
+### 5
+```{r}
+drv_recodificado <- mpg %>%
+  mutate(drv_1 = case_when(
+    drv == "4" ~ "En las 4 ruedas",
+    drv == "f" ~ "Delantera",
+    drv == "r" ~ "Trasera",
+  ))
+ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
+  geom_bar() + 
+  ggtitle("Tipo de tren matriz") +
+  scale_x_discrete(name = "Tipo de traccion") + 
+  scale_y_discrete(name = "Cantidad") +
+  scale_fill_brewer(palette = "Set2",  name = "Traccion")
+```
+
+### 6
+```{r}
+ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
+  geom_bar() + 
+  ggtitle("Tipo de tren matriz") +
+  scale_x_discrete(name = "Tipo de traccion") + 
+  scale_y_discrete(name = "Cantidad") +
+  scale_fill_brewer(palette = "Set2",  name = "Traccion") +
+  theme(axis.title.x = element_blank())
+```
+
+## Parte 2
+
+### 7
+```{r}
+ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
+  geom_bar(aes(y = ..count.. / sum(..count..)), position = "stack") + 
+  ggtitle("Tipo de tren matriz") +
+  scale_x_discrete(name = "Tipo de traccion") + 
+  scale_y_discrete(name = "Cantidad") +
+  scale_fill_brewer(palette = "Set2",  name = "Traccion") +
+  theme(axis.title.x = element_blank())
+```
+### 8
+```{r}
+ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
+  geom_bar(aes(y = ..count.. / sum(..count..)), position = "stack") + 
+  ggtitle("Tipo de tren matriz") +
+  scale_x_discrete(name = "Tipo de traccion") + 
+  scale_y_continuous(labels = scales::percent_format(), name = "Porcentaje") +
+  scale_fill_brewer(palette = "Set2",  name = "Traccion") +
+  theme(axis.title.x = element_blank())
+```
+### 9
+```{r}
+porcentajes <- drv_recodificado %>%
+  count(drv_1) %>%
+  mutate(porcentaje = n / sum(n))
+
+ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
+  geom_bar(aes(y = ..count.. / sum(..count..)), position = "stack")  +
+  ggtitle("Tipo de tren matriz") +
+  geom_text(data = porcentajes, aes(label = scales::percent(porcentaje), y = porcentaje), position = position_stack(vjust = 0.5), size = 3) +
+  scale_x_discrete(name = "Tipo de traccion") + 
+  scale_y_continuous(labels = scales::percent_format(), name = "Porcentaje") +
+  scale_fill_brewer(palette = "Set2",  name = "Traccion") +
+  theme(axis.title.x = element_blank()) 
+```
+
+# Ejercicio 2
+
+## 1
+```{r}
+ggplot(gapminder,aes(lifeExp, fct_reorder(continent, lifeExp, median))) +
+  geom_boxplot() +
+  ggtitle("Expectativa de vida segun continente") +
+  scale_y_discrete(name = "Continente") + 
+  scale_x_continuous(name = "Edad de defuncion") +
+  labs(caption = "Las personas viven mas años en Oceania que en Africa")
+```
+
+## 2 ?
+? = Cambiar tamaño de puntos a 2
+```{r}
+ggplot(gapminder,aes(lifeExp, fct_reorder(continent, lifeExp, median), fill = continent)) +
+  geom_boxplot( alpha = 0.3) +
+  ggtitle("Expectativa de vida segun continente") +
+  scale_y_discrete(name = "Continente") + 
+  scale_x_continuous(name = "Edad de defuncion") +
+  labs(caption = "Las personas viven mas años en Oceania que en Africa") +
+  scale_fill_brewer(palette = "Set2", name = "Continente") +
+  theme(legend.position = "bottom",
+        legend.title = element_text(size = 6),
+        legend.text = element_text(size = 6),
+        legend.key = element_rect(size = 0.3)
+        )
+```
+
+## 3 ? 
+? = Asia y America dados vuelta.
+```{r}
+world_avg <- gapminder %>%
+  summarize(media = mean(lifeExp))
+ ggplot(gapminder, aes(x = lifeExp, y = continent, color = continent)) +     geom_point(position = position_jitter(), size = 2) + 
+  geom_vline(data = world_avg, aes(xintercept = media), color = "gray") + 
+  scale_color_brewer(palette = "Set2", name = "Continente") +
+  scale_y_discrete(name = "Continente") + 
+  scale_x_continuous(name = "Esperanza de vida al nacer en años") +
+   stat_summary(fun = mean, geom = "point", shape = 20, size = 2, color = "black", position = position_dodge(width = 0.3), alpha = 0.6)
+```
+## 4 ?!
+```{r}
+
+```
+
+## 5
+```{r}
+gapminder_2007 <- subset(gapminder, year == 2007)
+
+ggplot(gapminder_2007, aes(x = gdpPercap, y = lifeExp, color = gdpPercap > 5000 & lifeExp < 60)) + 
+  geom_point(size = 2, alpha = 1/2) +
+    geom_text_repel(data = subset(gapminder_2007, gdpPercap > 5000 & lifeExp < 60), aes(label = country), box.padding = 0.5) +
+  scale_color_manual(values = c("black", "red")) +
+  scale_x_discrete(name = "PBI por capita") + 
+  scale_y_continuous(name = "Esperanza de vida al nacer en años") +
+  theme(legend.position = "none")
+  
+```
+
+## 6
+```{r}
+ggplot(gapminder, aes(year, gdpPercap, color = country, group = country)) +
+  geom_line() +
+  facet_wrap(~continent, scales = "free_y") +
+  theme(legend.position = "none") + 
+  scale_x_continuous(name = "Año") + 
+  scale_y_continuous(name = "PBI per capita") + 
+  labs(caption = "Cambio en el PBI per capita a lo largo de los años, en cada pais segun el continente al que pertenecen.")
+```
+
+# Ejercicio 3
+
+## Parte 1
+
+### 1
+```{r}
+mod_1 <- lm(formula = Sepal.Width ~., data = iris)
+```
+
+### 2
+Para obtener los residuos del modelo usamos residuals, que es una funcion de R base.
+```{r}
+residuals(mod_1)
+```
+De esta forma obtenemos los valores ajustados
+```{r}
+fitted.values(mod_1)
+```
+
+Valor de R^2 ajustado usammos summary() para calcular el resumen del modelo y agregamos adj.r.squared para obtener el resultado deseado.
+```{r}
+summary(mod_1)$adj.r.squared
+```
+Por ultimo, para obtener la formula del modelo
+```{r}
+deparse(formula(mod_1))
+```
+### 3
+```{r}
+residuals <- residuals(mod_1)
+fitted <- fitted.values(mod_1)
+df <- data.frame(residuals = residuos, fitted = ajustados)
+```
+
+### 4
+```{r}
+ggplot(df, aes(ajustados, residuos)) +
+  geom_point() +
+  geom_hline(yintercept = 0)
+```
+
+### 5
+```{r}
+formula <- deparse(formula(mod_1))
+ggplot(df, aes(ajustados, residuos)) +
+  geom_point(color = "blue", size = 1) +
+  geom_hline(yintercept = 0) +
+  ggtitle(paste("Modelo lineal:", formula, "\n","R2 ajustado: 86.3%")) +
+  theme(plot.title = element_text(size = 7))
+```
+
+### 6
+```{r}
+plot_residuals <- function(modelo) {
+ residuos <- residuals(modelo)
+  valores_ajustados <- fitted.values(modelo)
+  formula_modelo <- deparse(formula(modelo))
+  df <- data.frame(
+    residuals = residuos,
+    fitted = valores_ajustados
+  )
+  grafico <- ggplot(df, aes(fitted, residuals)) +
+    geom_point() +
+    geom_hline(yintercept = 0) +
+    ggtitle(paste("Modelo lineal:", formula_modelo)) +
+    theme(plot.title = element_text(size = 7))
+   print(grafico)
+}
+
+mod_1 <- lm(Sepal.Length ~ Sepal.Width, data = iris)
+plot_residuals(mod_1)
+```
+### 7
+```{r}
+mod_2 <- lm(Petal.Length ~ Petal.Width, data = iris)
+plot_residuals(mod_2)
+```
+
+```{r}
+mod_3 <- lm(Sepal.Length ~ Petal.Width, data = iris)
+plot_residuals(mod_3)
+```
+```{r}
+mod_4 <- lm(Sepal.Width ~ Petal.Width, data = iris)
+plot_residuals(mod_4)
+```
+```{r}
+mod_4 <- lm(Petal.Length ~ Species, data = iris)
+plot_residuals(mod_4)
+```
+
+## Parte 2
+
+### 1
+```{r}
+modelo <- lm(formula = Sepal.Width ~ ., data = iris)
+
+coeficientes <- coef(summary(modelo))
+coef <- as.data.frame(coeficientes)
+colnames(coef) <- c("Estimado", "Desviación_estándar", "Valor_t", "P-value")
+```
+
+### 2
+
+t_inf y t_sup calculan el valor crítico inferior y superior, respectivamente. Recordemos que los valores críticos nos ayudan a la hora de tomar decisiones basadas en un estadístico. Es decir, se utilizan como límites, definiendo un nivel de significación (level) y los grados de libertad de un modelo (gl). Podemos calcular los valores críticos con el código proporcionado.
+
+Usemos como ejemplo level = 0.95 y los gl estan definidos en los residuos de el modelo.
+```{r}
+level <- 0.95
+gl <- df.residual(modelo)
+t_inf = qt((1-level)/2,gl)
+t_sup = qt((1-level)/2,gl,lower.tail = F)
+t_inf
+t_sup
+```
+
+### 3
+Agregamos en dos columnas nuevas de coef el limite inferior y superior del intervalo de confianza 95%, usamos t_inf y t_sup para esto ya que cuando pusimos level <- 0.95 nos referiamos el intervalo de confianza deseado en este apartado.
+```{r}
+coef$limite_inferior <- coef$Estimado + (t_inf * coef$Desviación_estándar)
+coef$limite_superior <- coef$Estimado + (t_sup * coef$Desviación_estándar)
+```
+
+```{r}
+ggplot(coef, aes(Estimado, rownames(coef))) +
+  geom_point() +
+  geom_errorbarh(aes(xmin = limite_inferior, xmax = limite_superior), height = 0, color = "blue") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  scale_x_continuous(name = "Estimacion") + 
+  scale_y_discrete(name = "Variable")
+```
+
+### 4
+```{r}
+formula <- deparse(formula(modelo))
+
+ggplot(coef, aes(Estimado, rownames(coef))) +
+  geom_point() +
+  geom_errorbarh(aes(xmin = limite_inferior, xmax = limite_superior), height = 0, color = "blue") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  ggtitle(paste("Modelo lineal:", formula, "\n","R2 ajustado: 74.5%", "\n", "Intervalos de confianza al 95%")) +
+   theme(plot.title = element_text(size = 7)) +
+  scale_x_continuous(name = "Estimacion") + 
+  scale_y_discrete(name = "Variable")
+```
+
+### 5
+```{r}
+plot_coef <- function(modelo,level){
+coeficientes <- coef(summary(modelo))
+coef <- as.data.frame(coeficientes)
+colnames(coef) <- c("Estimado", "Desviación_estándar", "Valor_t", "P-value")
+gl <- df.residual(modelo)
+t_inf = qt((1-level)/2,gl)
+t_sup = qt((1-level)/2,gl,lower.tail = F)
+coef$limite_inferior <- coef$Estimado + (t_inf * coef$Desviación_estándar)
+coef$limite_superior <- coef$Estimado + (t_sup * coef$Desviación_estándar)
+formula <- deparse(formula(modelo))
+ggplot(coef, aes(Estimado, rownames(coef))) +
+  geom_point() +
+  geom_errorbarh(aes(xmin = limite_inferior, xmax = limite_superior), height = 0, color = "blue") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  ggtitle(paste("Modelo lineal:", formula)) +
+   theme(plot.title = element_text(size = 7)) +
+  scale_x_continuous(name = "Estimacion") + 
+  scale_y_discrete(name = "Variable")
+}
+```
+
+### 6
+```{r}
+plot_coef(lm(formula = Sepal.Width ~ ., data = iris), 0.95)
+```
+```{r}
+plot_coef(lm(Sepal.Length ~ Sepal.Width, data = iris), 0.90)
+```
+
