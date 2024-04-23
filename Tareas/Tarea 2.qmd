@@ -209,36 +209,47 @@ ggplot(gapminder, aes(year, gdpPercap, color = country, group = country)) +
 ## Parte 1
 
 ### 1
+
 ```{r}
 mod_1 <- lm(formula = Sepal.Width ~., data = iris)
 ```
 
 ### 2
+
 Para obtener los residuos del modelo usamos residuals, que es una funcion de R base.
+
 ```{r}
 residuals(mod_1)
 ```
+
 De esta forma obtenemos los valores ajustados
+
 ```{r}
 fitted.values(mod_1)
 ```
 
-Valor de R^2 ajustado usammos summary() para calcular el resumen del modelo y agregamos adj.r.squared para obtener el resultado deseado.
+Valor de R\^2 ajustado usammos summary() para calcular el resumen del modelo y agregamos adj.r.squared para obtener el resultado deseado.
+
 ```{r}
 summary(mod_1)$adj.r.squared
 ```
+
 Por ultimo, para obtener la formula del modelo
+
 ```{r}
 deparse(formula(mod_1))
 ```
+
 ### 3
+
 ```{r}
 residuals <- residuals(mod_1)
 fitted <- fitted.values(mod_1)
-df <- data.frame(residuals = residuos, fitted = ajustados)
+df <- data.frame(residuos = residuals ,ajustados = fitted)
 ```
 
 ### 4
+
 ```{r}
 ggplot(df, aes(ajustados, residuos)) +
   geom_point() +
@@ -246,6 +257,7 @@ ggplot(df, aes(ajustados, residuos)) +
 ```
 
 ### 5
+
 ```{r}
 formula <- deparse(formula(mod_1))
 ggplot(df, aes(ajustados, residuos)) +
@@ -256,6 +268,7 @@ ggplot(df, aes(ajustados, residuos)) +
 ```
 
 ### 6
+
 ```{r}
 plot_residuals <- function(modelo) {
  residuos <- residuals(modelo)
