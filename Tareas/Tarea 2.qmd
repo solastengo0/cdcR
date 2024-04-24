@@ -16,18 +16,22 @@ install.packages("dplyr")
 library(dplyr)
 install.packages("ggrepel")
 library(ggrepel)
-```
 
+```
 
 # Ejercicio 1
 
 ## Parte 1
+
 ### 1 y 2
+
 ```{r}
  ggplot(mpg, aes(drv, fill = drv)) +
   geom_bar()
 ```
-### 3 
+
+### 3
+
 ```{r}
 ggplot(mpg, aes(drv, fill = drv)) +
   geom_bar() + 
@@ -37,6 +41,7 @@ ggplot(mpg, aes(drv, fill = drv)) +
 ```
 
 ### 4
+
 ```{r}
 ggplot(mpg, aes(drv, fill = drv)) +
   geom_bar() + 
@@ -47,6 +52,7 @@ ggplot(mpg, aes(drv, fill = drv)) +
 ```
 
 ### 5
+
 ```{r}
 drv_recodificado <- mpg %>%
   mutate(drv_1 = case_when(
@@ -63,6 +69,7 @@ ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
 ```
 
 ### 6
+
 ```{r}
 ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
   geom_bar() + 
@@ -76,6 +83,7 @@ ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
 ## Parte 2
 
 ### 7
+
 ```{r}
 ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
   geom_bar(aes(y = ..count.. / sum(..count..)), position = "stack") + 
@@ -85,7 +93,9 @@ ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
   scale_fill_brewer(palette = "Set2",  name = "Traccion") +
   theme(axis.title.x = element_blank())
 ```
+
 ### 8
+
 ```{r}
 ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
   geom_bar(aes(y = ..count.. / sum(..count..)), position = "stack") + 
@@ -95,7 +105,9 @@ ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
   scale_fill_brewer(palette = "Set2",  name = "Traccion") +
   theme(axis.title.x = element_blank())
 ```
+
 ### 9
+
 ```{r}
 porcentajes <- drv_recodificado %>%
   count(drv_1) %>%
@@ -114,6 +126,7 @@ ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
 # Ejercicio 2
 
 ## 1
+
 ```{r}
 ggplot(gapminder,aes(lifeExp, fct_reorder(continent, lifeExp, median))) +
   geom_boxplot() +
@@ -124,7 +137,9 @@ ggplot(gapminder,aes(lifeExp, fct_reorder(continent, lifeExp, median))) +
 ```
 
 ## 2 ?
+
 ? = Cambiar tamaño de puntos a 2
+
 ```{r}
 ggplot(gapminder,aes(lifeExp, fct_reorder(continent, lifeExp, median), fill = continent)) +
   geom_boxplot( alpha = 0.3) +
@@ -140,11 +155,14 @@ ggplot(gapminder,aes(lifeExp, fct_reorder(continent, lifeExp, median), fill = co
         )
 ```
 
-## 3 ? 
+## 3 ?
+
 ? = Asia y America dados vuelta.
+
 ```{r}
 world_avg <- gapminder %>%
-  summarize(media = mean(lifeExp))
+  summarise(media = mean(lifeExp))
+
  ggplot(gapminder, aes(x = lifeExp, y = continent, color = continent)) +     geom_point(position = position_jitter(), size = 2) + 
   geom_vline(data = world_avg, aes(xintercept = media), color = "gray") + 
   scale_color_brewer(palette = "Set2", name = "Continente") +
@@ -152,12 +170,32 @@ world_avg <- gapminder %>%
   scale_x_continuous(name = "Esperanza de vida al nacer en años") +
    stat_summary(fun = mean, geom = "point", shape = 20, size = 2, color = "black", position = position_dodge(width = 0.3), alpha = 0.6)
 ```
-## 4 ?!
+
+## 4
+
 ```{r}
+world_avgg <- gapminder %>% 
+                  group_by(continent) %>% 
+                  summarise(avg = mean(lifeExp, na.rm = TRUE)) %>%
+                  mutate(world_avg = world_avg$media)
+
+ggplot(gapminder, aes(x = lifeExp, y = continent, color = continent)) +
+  geom_point(position = position_jitter(), size = 2) + 
+  geom_vline(data = world_avg, aes(xintercept = media), color = "gray") +
+  geom_segment(data = world_avgg , 
+                aes(x = avg, xend = world_avg, y = continent, yend = continent), 
+                color = "black", size = 0.8) +
+  scale_color_brewer(palette = "Set2", name = "Continente") +
+  scale_y_discrete(name = "Continente") + 
+  scale_x_continuous(name = "Esperanza de vida al nacer en años") +
+  stat_summary(fun = mean, geom = "point", shape = 20, size = 2, color = "black", 
+               position = position_dodge(width = 0.3), alpha = 0.6)
 
 ```
 
+
 ## 5
+
 ```{r}
 gapminder_2007 <- subset(gapminder, year == 2007)
 
@@ -172,6 +210,7 @@ ggplot(gapminder_2007, aes(x = gdpPercap, y = lifeExp, color = gdpPercap > 5000 
 ```
 
 ## 6
+
 ```{r}
 ggplot(gapminder, aes(year, gdpPercap, color = country, group = country)) +
   geom_line() +
@@ -187,36 +226,47 @@ ggplot(gapminder, aes(year, gdpPercap, color = country, group = country)) +
 ## Parte 1
 
 ### 1
+
 ```{r}
 mod_1 <- lm(formula = Sepal.Width ~., data = iris)
 ```
 
 ### 2
+
 Para obtener los residuos del modelo usamos residuals, que es una funcion de R base.
+
 ```{r}
 residuals(mod_1)
 ```
+
 De esta forma obtenemos los valores ajustados
+
 ```{r}
 fitted.values(mod_1)
 ```
 
-Valor de R^2 ajustado usammos summary() para calcular el resumen del modelo y agregamos adj.r.squared para obtener el resultado deseado.
+Valor de R\^2 ajustado usammos summary() para calcular el resumen del modelo y agregamos adj.r.squared para obtener el resultado deseado.
+
 ```{r}
 summary(mod_1)$adj.r.squared
 ```
+
 Por ultimo, para obtener la formula del modelo
+
 ```{r}
 deparse(formula(mod_1))
 ```
+
 ### 3
+
 ```{r}
 residuals <- residuals(mod_1)
 fitted <- fitted.values(mod_1)
-df <- data.frame(residuals = residuos, fitted = ajustados)
+df <- data.frame(residuos = residuals, ajustados = fitted)
 ```
 
 ### 4
+
 ```{r}
 ggplot(df, aes(ajustados, residuos)) +
   geom_point() +
@@ -224,6 +274,7 @@ ggplot(df, aes(ajustados, residuos)) +
 ```
 
 ### 5
+
 ```{r}
 formula <- deparse(formula(mod_1))
 ggplot(df, aes(ajustados, residuos)) +
@@ -234,6 +285,7 @@ ggplot(df, aes(ajustados, residuos)) +
 ```
 
 ### 6
+
 ```{r}
 plot_residuals <- function(modelo) {
  residuos <- residuals(modelo)
@@ -254,7 +306,9 @@ plot_residuals <- function(modelo) {
 mod_1 <- lm(Sepal.Length ~ Sepal.Width, data = iris)
 plot_residuals(mod_1)
 ```
+
 ### 7
+
 ```{r}
 mod_2 <- lm(Petal.Length ~ Petal.Width, data = iris)
 plot_residuals(mod_2)
@@ -264,10 +318,12 @@ plot_residuals(mod_2)
 mod_3 <- lm(Sepal.Length ~ Petal.Width, data = iris)
 plot_residuals(mod_3)
 ```
+
 ```{r}
 mod_4 <- lm(Sepal.Width ~ Petal.Width, data = iris)
 plot_residuals(mod_4)
 ```
+
 ```{r}
 mod_4 <- lm(Petal.Length ~ Species, data = iris)
 plot_residuals(mod_4)
@@ -276,6 +332,7 @@ plot_residuals(mod_4)
 ## Parte 2
 
 ### 1
+
 ```{r}
 modelo <- lm(formula = Sepal.Width ~ ., data = iris)
 
@@ -289,6 +346,7 @@ colnames(coef) <- c("Estimado", "Desviación_estándar", "Valor_t", "P-value")
 t_inf y t_sup calculan el valor crítico inferior y superior, respectivamente. Recordemos que los valores críticos nos ayudan a la hora de tomar decisiones basadas en un estadístico. Es decir, se utilizan como límites, definiendo un nivel de significación (level) y los grados de libertad de un modelo (gl). Podemos calcular los valores críticos con el código proporcionado.
 
 Usemos como ejemplo level = 0.95 y los gl estan definidos en los residuos de el modelo.
+
 ```{r}
 level <- 0.95
 gl <- df.residual(modelo)
@@ -299,7 +357,9 @@ t_sup
 ```
 
 ### 3
-Agregamos en dos columnas nuevas de coef el limite inferior y superior del intervalo de confianza 95%, usamos t_inf y t_sup para esto ya que cuando pusimos level <- 0.95 nos referiamos el intervalo de confianza deseado en este apartado.
+
+Agregamos en dos columnas nuevas de coef el limite inferior y superior del intervalo de confianza 95%, usamos t_inf y t_sup para esto ya que cuando pusimos level 0.95 nos referiamos el intervalo de confianza deseado en este apartado.
+
 ```{r}
 coef$limite_inferior <- coef$Estimado + (t_inf * coef$Desviación_estándar)
 coef$limite_superior <- coef$Estimado + (t_sup * coef$Desviación_estándar)
@@ -315,6 +375,7 @@ ggplot(coef, aes(Estimado, rownames(coef))) +
 ```
 
 ### 4
+
 ```{r}
 formula <- deparse(formula(modelo))
 
@@ -329,6 +390,7 @@ ggplot(coef, aes(Estimado, rownames(coef))) +
 ```
 
 ### 5
+
 ```{r}
 plot_coef <- function(modelo,level){
 coeficientes <- coef(summary(modelo))
@@ -352,10 +414,11 @@ ggplot(coef, aes(Estimado, rownames(coef))) +
 ```
 
 ### 6
+
 ```{r}
 plot_coef(lm(formula = Sepal.Width ~ ., data = iris), 0.95)
 ```
+
 ```{r}
 plot_coef(lm(Sepal.Length ~ Sepal.Width, data = iris), 0.90)
 ```
-

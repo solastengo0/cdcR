@@ -48,3 +48,27 @@ mpg %>%
 ```
 
 ## 6
+
+```{r}
+a <- mpg %>%
+  group_by(manufacturer) %>%
+  summarise(rendimiento_promedio_ciudad = mean(cty))
+a
+```
+```{r}
+a %>% 
+  top_n(1)
+
+a %>%
+  arrange(.by = desc(rendimiento_promedio_ciudad)) %>%
+  slice(1)
+
+a %>%
+  filter(rendimiento_promedio_ciudad == max(rendimiento_promedio_ciudad))
+```
+```{r}
+a %>%
+  filter(rendimiento_promedio_ciudad == min(rendimiento_promedio_ciudad))
+```
+
+
