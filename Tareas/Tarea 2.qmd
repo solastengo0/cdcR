@@ -402,11 +402,12 @@ t_sup = qt((1-level)/2,gl,lower.tail = F)
 coef$limite_inferior <- coef$Estimado + (t_inf * coef$Desviación_estándar)
 coef$limite_superior <- coef$Estimado + (t_sup * coef$Desviación_estándar)
 formula <- deparse(formula(modelo))
+
 ggplot(coef, aes(Estimado, rownames(coef))) +
   geom_point() +
   geom_errorbarh(aes(xmin = limite_inferior, xmax = limite_superior), height = 0, color = "blue") +
   geom_vline(xintercept = 0, linetype = "dashed") +
-  ggtitle(paste("Modelo lineal:", formula)) +
+  ggtitle(paste("Modelo lineal:", formula, ", data = iris")) +
    theme(plot.title = element_text(size = 7)) +
   scale_x_continuous(name = "Estimacion") + 
   scale_y_discrete(name = "Variable")
