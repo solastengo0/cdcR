@@ -6,17 +6,11 @@ editor: visual
 ---
 
 ```{r}
-install.packages("gapminder")
 library(gapminder)
-install.packages("mpg")
 library(mpg)
-install.packages("ggplot2")
 library(ggplot2)
-install.packages("dplyr")
 library(dplyr)
-install.packages("ggrepel")
 library(ggrepel)
-install.packages("tidyverse")
 library(tidyverse)
 ```
 
@@ -163,19 +157,37 @@ ggplot(gapminder,aes(lifeExp, fct_reorder(continent, lifeExp, median), fill = co
 ```{r}
 world_avg <- gapminder %>%
   summarize(media = mean(lifeExp))
- ggplot(gapminder, aes(x = lifeExp, y = continent, color = continent)) + geom_point(position = position_jitter(), size = 2) + 
-  geom_vline(data = world_avg, aes(xintercept = media), color = "gray") + 
+
+ ggplot(gapminder, aes(x = lifeExp, y = continent, color = continent)) +
+ geom_point(position = position_jitter(), size = 2) + 
+ geom_vline(data = world_avg, aes(xintercept = media), color = "gray") + 
   scale_color_brewer(palette = "Set2", name = "Continente") +
   scale_y_discrete(name = "Continente") + 
   scale_x_continuous(name = "Esperanza de vida al nacer en años") +
-   stat_summary(fun = mean, geom = "point", shape = 20, size = 2, color = "black", position = position_dodge(width = 0.3), alpha = 0.6)
+  stat_summary(fun = mean, geom = "point", shape = 20, size = 2, color = "black", position = position_dodge(width = 0.3), alpha = 0.6)
 ```
 
-## 4 ?!
+
+## 4
 
 ```{r}
+world_avgg <- gapminder %>% 
+                  group_by(continent) %>% 
+                  summarise(avg = mean(lifeExp, na.rm = TRUE)) %>%
+                  mutate(world_avg = world_avg$media)
+
+ggplot(gapminder, aes(x = lifeExp, y = continent, color = continent)) +
+  geom_point(position = position_jitter(), size = 2) + 
+  geom_vline(data = world_avg, aes(xintercept = media), color = "gray") +
+  geom_segment(data = world_avgg, 
+                aes(x = avg, xend = world_avg, y = continent, yend = continent), color = "black", size = 0.8) +
+  scale_color_brewer(palette = "Set2", name = "Continente") +
+  scale_y_discrete(name = "Continente") + 
+  scale_x_continuous(name = "Esperanza de vida al nacer en años") +
+  stat_summary(fun = mean, geom = "point", shape = 20, size = 2, color = "black", position = position_dodge(width = 0.3), alpha = 0.6)
 
 ```
+
 
 ## 5
 
@@ -245,7 +257,7 @@ deparse(formula(mod_1))
 ```{r}
 residuals <- residuals(mod_1)
 fitted <- fitted.values(mod_1)
-df <- data.frame(residuos = residuals ,ajustados = fitted)
+df <- data.frame(residuos = residuals, ajustados = fitted)
 ```
 
 ### 4
@@ -341,7 +353,7 @@ t_sup
 
 ### 3
 
-Agregamos en dos columnas nuevas de coef el limite inferior y superior del intervalo de confianza 95%, usamos t_inf y t_sup para esto ya que cuando pusimos level \<- 0.95 nos referiamos el intervalo de confianza deseado en este apartado.
+Agregamos en dos columnas nuevas de coef el limite inferior y superior del intervalo de confianza 95%, usamos t_inf y t_sup para esto ya que cuando pusimos level 0.95 nos referiamos el intervalo de confianza deseado en este apartado.
 
 ```{r}
 coef$limite_inferior <- coef$Estimado + (t_inf * coef$Desviación_estándar)
@@ -385,11 +397,12 @@ t_sup = qt((1-level)/2,gl,lower.tail = F)
 coef$limite_inferior <- coef$Estimado + (t_inf * coef$Desviación_estándar)
 coef$limite_superior <- coef$Estimado + (t_sup * coef$Desviación_estándar)
 formula <- deparse(formula(modelo))
+
 ggplot(coef, aes(Estimado, rownames(coef))) +
   geom_point() +
   geom_errorbarh(aes(xmin = limite_inferior, xmax = limite_superior), height = 0, color = "blue") +
   geom_vline(xintercept = 0, linetype = "dashed") +
-  ggtitle(paste("Modelo lineal:", formula)) +
+  ggtitle(paste("Modelo lineal:", formula, ", data = iris")) +
    theme(plot.title = element_text(size = 7)) +
   scale_x_continuous(name = "Estimacion") + 
   scale_y_discrete(name = "Variable")
