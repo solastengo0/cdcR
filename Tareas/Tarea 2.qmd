@@ -13,6 +13,7 @@ library(dplyr)
 library(ggrepel)
 library(tidyverse)
 ```
+Los comentarios que se encuentran luego de un ? son errores que no pude corregir.
 
 # Ejercicio 1
 
