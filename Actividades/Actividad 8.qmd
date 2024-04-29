@@ -48,3 +48,48 @@ mpg %>%
 ```
 
 ## 6
+
+```{r}
+ctyprom_marca <- mpg %>%
+  group_by(manufacturer) %>%
+  summarise(media = mean(cty))
+ctyprom_marca
+```
+
+```{r}
+top_n(ctyprom_marca, 1)
+```
+
+```{r}
+top_n(ctyprom_marca, -1)
+```
+
+## 7
+```{r}
+mpg %>% 
+  group_by(manufacturer) %>% 
+  summarise(media = mean(cty), error_std = sd(cty), rango = max(cty) - min(cty))
+```
+## 8
+```{r}
+antes <- mpg %>% 
+  group_by(manufacturer) %>% 
+  filter(year < 2004) %>% 
+  summarise(media_antes = mean(cty))
+despues <- mpg %>% 
+  group_by(manufacturer) %>% 
+  filter(year > 2004) %>% 
+  summarise(media_despues = mean(cty))
+data.frame(antes,despues[,2])
+```
+
+## 9
+```{r}
+hwyprom_marca <- mpg %>%
+  group_by(manufacturer) %>%
+  summarise(media = mean(hwy))
+sort(sample())
+
+```
+s
+Calcular el rendimiento promedio en carretera (hwy), para 3 marcas seleccionadas aleatoriamente y ordena el resultado de menor a mayor
