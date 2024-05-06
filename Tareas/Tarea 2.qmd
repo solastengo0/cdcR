@@ -1,19 +1,24 @@
 ---
 title: "Tarea 2"
 author: "Sol Astengo (54754106)"
-format: html
+format: "pdf"
 editor: visual
 ---
 
 ```{r}
 library(gapminder)
-library(mpg)
+# library(mpg) -> No existe una liberia mpg. Los datos vienen cargados desde ggplot2.
 library(ggplot2)
 library(dplyr)
 library(ggrepel)
 library(tidyverse)
 ```
-Los comentarios que se encuentran luego de un ? son errores que no pude corregir.
+Los comentarios que se encuentran luego de un ? son errores que no pude corregir. 
+
+
+\fbox{\begin{minipage}{45em}
+Ok!
+\end{minipage}}
 
 # Ejercicio 1
 
@@ -85,7 +90,7 @@ ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
   geom_bar(aes(y = ..count.. / sum(..count..)), position = "stack") + 
   ggtitle("Tipo de tren matriz") +
   scale_x_discrete(name = "Tipo de traccion") + 
-  scale_y_discrete(name = "Cantidad") +
+  scale_y_continuous(name = "Cantidad") +
   scale_fill_brewer(palette = "Set2",  name = "Traccion") +
   theme(axis.title.x = element_blank())
 ```
@@ -119,6 +124,18 @@ ggplot(drv_recodificado, aes(drv_1, fill = drv_1)) +
   theme(axis.title.x = element_blank()) 
 ```
 
+
+\fbox{\begin{minipage}{45em}
+Podrias haber calculado los porcentajes como lo hiciste en el geombar para el geomtext. 
+\end{minipage}}
+
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 1:}
+Las barras no quedaron ordenadas por frecuencia, cuando re-codificaste las etiquetas justo coincidió que el orden alfabético coincidía con la frecuencia, mira la solución para ver como hacerlo. Tenes 20/30.
+\end{minipage}}
+
+
 # Ejercicio 2
 
 ## 1
@@ -131,6 +148,10 @@ ggplot(gapminder,aes(lifeExp, fct_reorder(continent, lifeExp, median))) +
   scale_x_continuous(name = "Edad de defuncion") +
   labs(caption = "Las personas viven mas años en Oceania que en Africa")
 ```
+
+\fbox{\begin{minipage}{45em}
+Para la proxima agrega el caption como un fig-capiton. Buena interpretación!.
+\end{minipage}}
 
 ## 2 ?
 
@@ -151,9 +172,17 @@ ggplot(gapminder,aes(lifeExp, fct_reorder(continent, lifeExp, median), fill = co
         )
 ```
 
+\fbox{\begin{minipage}{45em}
+Te falto agregar un geompoint, a eso hacia referencia el \textbf{capa con observaciones indivuales}
+\end{minipage}}
+
 ## 3 ?
 
 ? = Asia y America dados vuelta.
+
+\fbox{\begin{minipage}{45em}
+Estan dados vuelta ya que no aplicaste el órden por la mediana.
+\end{minipage}}
 
 ```{r}
 world_avg <- gapminder %>%
@@ -167,7 +196,9 @@ world_avg <- gapminder %>%
   scale_x_continuous(name = "Esperanza de vida al nacer en años") +
   stat_summary(fun = mean, geom = "point", shape = 20, size = 2, color = "black", position = position_dodge(width = 0.3), alpha = 0.6)
 ```
-
+\fbox{\begin{minipage}{45em}
+El tamaño 2 de los puntos era para los valores medios, el alpha lo aplicaste para las observaciones individuales y no a los valores medios, mira la solución.
+\end{minipage}}
 
 ## 4
 
@@ -189,6 +220,10 @@ ggplot(gapminder, aes(x = lifeExp, y = continent, color = continent)) +
 
 ```
 
+\fbox{\begin{minipage}{45em}
+Con errores pero lo resolviste bien el agregar el gráfico de paleta.
+\end{minipage}}
+
 
 ## 5
 
@@ -205,6 +240,10 @@ ggplot(gapminder_2007, aes(x = gdpPercap, y = lifeExp, color = gdpPercap > 5000 
   
 ```
 
+\fbox{\begin{minipage}{45em}
+El alpha era 0.7, lo demás esta ok.
+\end{minipage}}
+
 ## 6
 
 ```{r}
@@ -216,6 +255,15 @@ ggplot(gapminder, aes(year, gdpPercap, color = country, group = country)) +
   scale_y_continuous(name = "PBI per capita") + 
   labs(caption = "Cambio en el PBI per capita a lo largo de los años, en cada pais segun el continente al que pertenecen.")
 ```
+
+\fbox{\begin{minipage}{45em}
+Podes contar que ocurre con cada país? Existe una diferencia por continente?. Falta una mejor interpretación.
+\end{minipage}}
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 2:}
+Con errores, mira los comentarios y la solución. 15/30.
+\end{minipage}}
 
 # Ejercicio 3
 
@@ -261,6 +309,10 @@ fitted <- fitted.values(mod_1)
 df <- data.frame(residuos = residuals, ajustados = fitted)
 ```
 
+\fbox{\begin{minipage}{45em}
+Con este chunk era suficiente, no era necesario imprimir los resultados!.
+\end{minipage}}
+
 ### 4
 
 ```{r}
@@ -279,6 +331,10 @@ ggplot(df, aes(ajustados, residuos)) +
   ggtitle(paste("Modelo lineal:", formula, "\n","R2 ajustado: 86.3%")) +
   theme(plot.title = element_text(size = 7))
 ```
+
+\fbox{\begin{minipage}{45em}
+Para la leyenda había que utilizar los objetos que utilizaste y no incoporar los valores a mano.
+\end{minipage}}
 
 ### 6
 
@@ -303,6 +359,10 @@ mod_1 <- lm(Sepal.Length ~ Sepal.Width, data = iris)
 plot_residuals(mod_1)
 ```
 
+\fbox{\begin{minipage}{45em}
+Te falto incluir el subtitulo del R2.
+\end{minipage}}
+
 ### 7
 
 ```{r}
@@ -324,6 +384,10 @@ plot_residuals(mod_4)
 mod_4 <- lm(Petal.Length ~ Species, data = iris)
 plot_residuals(mod_4)
 ```
+
+\fbox{\begin{minipage}{45em}
+Con errores pero ok!
+\end{minipage}}
 
 ## Parte 2
 
@@ -419,3 +483,17 @@ plot_coef(lm(formula = Sepal.Width ~ ., data = iris), 0.95)
 ```{r}
 plot_coef(lm(Sepal.Length ~ Sepal.Width, data = iris), 0.90)
 ```
+
+\fbox{\begin{minipage}{45em}
+Falto incorporar el valor del r2 en la función.
+\end{minipage}}
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 3:}
+¡Genial!. Solamente te falto incluir el subtitulo del r2, y la significación para el segundo gráfico. Tenes 30/40.
+\end{minipage}}
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen tarea}
+Modifique el output a pdf y comente la carga de un paquete que no existe mpg. Mira los comentarios y la solución, en total tenes 65/100.
+\end{minipage}}
