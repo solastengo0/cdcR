@@ -48,3 +48,56 @@ mpg %>%
 ```
 
 ## 6
+
+```{r}
+ctyprom_marca <- mpg %>%
+  group_by(manufacturer) %>%
+  summarise(media = mean(cty))
+ctyprom_marca
+```
+
+```{r}
+top_n(ctyprom_marca, 1)
+```
+
+```{r}
+top_n(ctyprom_marca, -1)
+```
+
+## 7
+```{r}
+mpg %>% 
+  group_by(manufacturer) %>% 
+  summarise(media = mean(cty), error_std = sd(cty), rango = max(cty) - min(cty))
+```
+## 8
+```{r}
+antes <- mpg %>% 
+  group_by(manufacturer) %>% 
+  filter(year < 2004) %>% 
+  summarise(media_antes = mean(cty))
+despues <- mpg %>% 
+  group_by(manufacturer) %>% 
+  filter(year > 2004) %>% 
+  summarise(media_despues = mean(cty))
+data.frame(antes,despues[,2])
+```
+
+## 9
+```{r}
+hwyprom_marca <- mpg %>%
+  group_by(manufacturer) %>%
+  summarise(media = mean(hwy))
+hwyprom_marca %>% sample_n(3) %>% arrange(media)
+```
+## 10
+```{r}
+mpg %>% mutate(lts100km = ((1 / (hwy * 1.60934)) * 3.78541 * 100))
+```
+
+
+Crear una nueva variable que transforme hwy (millas por galón) en litros/100 km.
+Primero tenés que saber la conversión de galones a litros y de millas a kilómetros.
+1 gallón = 3.78541 litros
+1 milla = 1.60934 km
+
