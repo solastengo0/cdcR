@@ -1,0 +1,84 @@
+---
+title: "Actividad 10"
+author: "Sol Astengo"
+date: "2024-05-15"
+output: html_document
+---
+# Ejericio 1
+
+## Paso 1
+
+```{r}
+datos <- actividad10_data %>% 
+  separate(col = bars, into = paste0("bar ", 1:6), sep = ",") %>% 
+  separate(col = pie, into = paste0("pie ", 1:6), sep = ",")
+```
+
+## Paso 2
+
+```{r}
+datoslargos <- datos %>% 
+  pivot_longer(cols = starts_with("bar") | starts_with("pie"), 
+               names_to = "tipo", values_to = "estimacion" ) %>% 
+  mutate(estimacion = as.numeric(estimacion))
+```
+
+## Paso 3
+
+```{r}
+datoslargos <- datoslargos %>%
+  mutate(day = as.integer(str_extract(time, "(?<=\\b)(\\d{1,2})(?=\\D)")),
+         month = as.integer(str_extract(time, "(?<=\\D)(\\d{1,2})(?=\\D)")),
+         year = as.integer(str_extract(time, "\\d{4}")),
+         hour = as.integer(str_extract(time, "\\d+(?=:\\d+:\\d+)")))
+```
+
+## Paso 4
+
+```{r}
+datos2 <- datoslargos %>% 
+  select(year, id_estudiante, tipo, estimacion)
+```
+
+## Paso 5
+
+```{r}
+valores_verdaderos<- c(5, 27, 9, 25, 20, 14, 29, 9, 10, 27, 11, 13)
+
+valores_repetidos <- rep(valores_verdaderos, length.out = nrow(datos2))
+
+datos2 <- datos2 %>% mutate(valores = valores_repetidos)
+```
+
+## Paso 6
+
+```{r}
+datos2 <- datos2 %>% 
+  mutate(abs_dif = abs(estimacion - valores))
+```
+
+## Paso 7
+
+```{r}
+datos2 <- datos2 %>%
+  separate(tipo, into = c("tipopl", "idtipo"), sep = " ")
+```
+
+## Paso 8
+
+```{r}
+datos3 <- datos2 %>%
+  group_by(year, id_estudiante, tipopl) %>%
+  summarise(abs_dif = sum(abs_dif))
+```
+## Grafico
+
+```{r}
+ggplot(datos3, aes(x= tipopl, y= abs_dif, fill = tipopl)) +
+  geom_boxplot() + 
+  ggtitle("Grafico de caja con el error de percepcion entre barras y torta") +
+  facet_wrap(~ year) +
+  scale_x_discrete(name = " ") +
+  scale_y_continuous(name = "Total Diferencia Absoluta = sum(|Estimado-Verdadero|)")
+```
+
