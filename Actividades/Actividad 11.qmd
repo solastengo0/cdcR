@@ -1,0 +1,50 @@
+---
+title: "Actividad 11"
+author: "Sol Astengo"
+format: html
+---
+
+# Ejercicio 1
+
+## 1 
+
+```{r}
+flights2 <- flights %>%
+ select(year:day, hour, origin, dest, tailnum, carrier)
+
+left_join(flights2, weather)
+```
+Al no usar by en left_join, se crea un data frame matcheando segun las variables que comparten nombre en ambos data frame. En este caso se machea a partir de las variables "year", "month", "day", "hour" y "origin", que nos lo indica tambien el mensaje de advertencia que devuelve R a la hora de ejecutar el codigo.
+
+## 2
+
+En fligth2 la combinacion de esas variables, pueden ser una clave primaria, ya que con este conjunto de datos podemos identificar un vuelo.
+
+## 3
+Usando left_joint relacioná flight2 con airports usando la variable dest y faa
+respectivamente.
+```{r}
+left_join(flights2, airports, by = c("dest" = "faa"))
+```
+
+## 4
+
+```{r}
+set.seed(123)
+muestra_flights <- sample_n(flights, 100) #100 vuelos
+
+muestra_flights_origen <- left_join(muestra_flights, airports, by = c("origin" = "faa"))  #macheamos los 100 vuelos con los areopuertos, desde el origen del vuelo (de donde sale)
+
+left_join(muestra_flights_origen, airports, by = c("dest" = "faa")) #macheamos el data frame anterior, donde nos dice de donde sale el vuelo, con el areopuerto de llegada.
+```
+
+## 5
+
+```{r}
+media_retraso_destino <- flights %>% 
+  group_by(dest) %>% 
+  summarise(media_retraso = mean(dep_delay, na.rm = TRUE))
+
+left_join(media_retraso_destino, airports, by = c("dest" = "faa"))
+```
+
