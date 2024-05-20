@@ -1,0 +1,473 @@
+---
+title: "Tarea 3"
+author: "Sol Astengo 5.475.410-6"
+format: pdf
+subtitle: "Ciencia de Datos con R"
+---
+
+La fecha para entregar la Tarea 3 es el Lunes 20 de Mayo a las 23:59 PM. La tarea es individual por lo que cada uno tiene que escribir su propia versión de la misma aunque se incentiva la consulta de dudas con estudiantes del curso así como en foros de EVA.
+
+La tarea debe ser realizada en Quarto disponible en tu repositorio de GitHub del curso  en la carpeta Tareas.
+
+En el **YAML** del .qmd incluí tu nombre y CI (cambiar donde dice author: "Alumno").
+
+**MUY IMPORTANTE** Cuando generen el proyecto de RStudio siempre revisar que están utilizando la codificación de texto UTF-8 (text encoding UTF8). Para ello, debes ir a:
+
+**Tools -\> Project Options -\> Code Editing -\> Text encoding seleccionar UTF-8**.
+
+El repositorio de GitHub para esta tarea debe contener el únicamente archivo .qmd con la solución de la Tarea 3 (en la carpeta correspondiente).
+
+Para que podamos ver sus tareas y corregir las mismas nos tienen que hacer colaboradores de su repositorio de GitHub a Mauro (mauroloprete) y a Natalia (natydasilva).
+
+Utilicen el archivo .qmd de esta tarea disponible en EVA como base para la solución, incorporando debajo de la pregunta su respuesta. Comienzá con los ejercicios más sencillos y intentá ser ordenado/a, enumerá los ejercicios y **utilizá un archivo .qmd el cual debe compilar a .pdf mostrando el código (chunks), o sea echo: TRUE**.
+
+Verán que tal vez algunos ejercicios tienen alguna dificultad adicional que las actividades, se espera que revisando el material sugerido en el curso y leyendo la ayuda en R deberían ser capaces de resolver los problemas. Si las preguntas no son suficientemente claras, pregunten en el foro de EVA. Si las dudas no son de comprensión de la letra se aconseja primero **buscar por su cuenta inicialmente** ya que es parte del aprendizaje.
+
+Si un ejercicio no lo pudiste realizar pero intentaste diferentes formas **no** dejes en blanco el ejercicio, mantené el código junto al razonamiento que utilizaste y si el código no funciona y sale error agregá en el bloque de código correspondiente **eval: false** para que el mismo no sea evaluado y compile el documento.
+
+```{=tex}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\E}{\bs{\mathcal{E}}}
+\newcommand{\F}{\bs{\mathcal{F}}}
+\renewcommand{\v}{\bs{v}}
+```
+\newpage
+
+# Ejercicio 1: Otra vez datos de COVID
+
+1. Ingrese a Catalogo de Datos abiertos y busque el dataset **Vacunación por Covid-19**.
+
+    Una vez allí encontrará diferentes archivos, en esta instancia nos concentraremos en el **Histórico de actos vacunales**. 
+    
+    Como se puede ver existen diferentes formatos del mismo archivo, seleccioná un formato en el que te sientas cómoda para trabajar y guardelo en el directorio donde te encuentres trabajando en la tarea.
+
+    **Nota**: El primer archivo es un archivo Excel, por algún error de la página no muestra el logo correspondiente.
+
+2. Resumí el archivo descargado (incluyendo **TODAS** las variables) agregando por:
+
+    - Año
+    - Mes/Año
+
+    Para esta parte del ejercicio debes de extraer el año de la columna fecha y armar el código *aniomes*. Ejemplo, para Abril de 2023 mes anio es 202304.
+
+    **Pista**: Puedes ayudarte de la siguiente formula:
+
+    $$ aniomes = anio*100 + mes$$
+    
+## 2
+```{r}
+actos_vacunales <- actos_vacunales %>%
+  mutate(aniomes = format(as.Date(Fecha, format="%Y-%m-%d"), "%Y%m"))
+head(actos_vacunales)
+```
+
+
+3. Seleccionar sólo las columnas referidas al total de dosis por laboratorio.
+
+    Descartá el total de dosis general, por departamento y rango etario. **No selecciones las columnas por extensión**, intentá encontrar un patrón que te permita elegir las columnas de interés de forma resumida.
+
+## 3
+```{r}
+dosis_laboratorios <- actos_vacunales %>%
+  select(Fecha, aniomes, matches("[0-9]+(era|da|ta) Dosis (Pfizer|AstraZeneca|Sinovac)"))
+
+head(dosis_laboratorios)
+```
+
+
+4. Obtené el total de cada columna seleccionada.
+
+## 4
+No comprendi bien, pero si se refiere a el total de vacunas administradas segun el laboratorio (sin disntiguir por dosis):
+```{r}
+dosis_laboratorios %>%
+  summarise(
+    Total_Pfizer = rowSums(select(., contains("Pfizer"))),
+    Total_AstraZeneca = rowSums(select(., contains("AstraZeneca"))),
+    Total_Sinovac = rowSums(select(., contains("Sinovac")))
+  )
+```
+En cambio si se refiere al total de vacunas administradas segun dosis y laboratorio 
+
+```{r}
+dosis_laboratorios %>%  
+summarise(
+    Total_1era_Pfizer = sum(`1era Dosis Pfizer`),
+    Total_2da_Pfizer = sum(`2da Dosis Pfizer`),
+    Total_3era_Pfizer = sum(`3era Dosis Pfizer`),
+    Total_4ta_Pfizer = sum(`4ta Dosis Pfizer`),
+    Total_1era_Astrazeneca = sum(`1era Dosis Astrazeneca`),
+    Total_2da_Astrazeneca = sum(`2da Dosis Astrazeneca`),
+    Total_3era_Astrazeneca = sum(`3era Dosis Astrazeneca`),
+    Total_4ta_Astrazeneca = sum(`4ta Dosis Astrazeneca`),
+    Total_1era_Sinovac = sum(`1era Dosis Sinovac`),
+    Total_2da_Sinovac = sum(`2da Dosis Sinovac`),
+    Total_3era_Sinovac = sum(`3era Dosis Sinovac`),
+    Total_4ta_Sinovac = sum(`4ta Dosis Sinovac`)
+  )
+```
+
+
+5. En el formato actual, ¿es posible operar de forma ordenada?. En caso negativo realiza las transformaciones correspondientes.
+
+## 5
+```{r}
+datos <- actos_vacunales %>% 
+  select(aniomes,matches("Sinovac|Pfizer|Astrazeneca")) %>% 
+  pivot_longer(cols = c("1era Dosis Sinovac", "2da Dosis Sinovac", "3era Dosis Sinovac", "4ta Dosis Sinovac", "1era Dosis Pfizer", "2da Dosis Pfizer", "3era Dosis Pfizer", "4ta Dosis Pfizer", "5ta Dosis o más Pfizer", "1era Dosis Astrazeneca", "2da Dosis Astrazeneca", "3era Dosis Astrazeneca", "4ta Dosis Astrazeneca"), names_to = "Laboratorio_Dosis", values_to = "cantidad") %>%
+  separate(Laboratorio_Dosis, into = c("dosis", "Laboratorio"), sep = " Dosis ", remove = FALSE) 
+  
+datos <- datos %>% 
+  mutate(laboratorio = case_when(
+    Laboratorio == "o más Pfizer" ~ "Pfizer",
+    TRUE ~ Laboratorio
+  )) %>%
+  select(-Laboratorio)
+head(datos)
+```
+
+
+
+6. Explica e incluí a la transformación de sus datos el siguiente chunk:
+
+```{r}
+datos <- datos %>% 
+  mutate(
+    dosis = factor(
+      as.numeric(
+        gsub(
+          "([0-9]+).*$", 
+          "\\1", 
+          datos$Laboratorio_Dosis
+        )
+      ),
+      ordered = TRUE
+    ),
+    laboratorio = sapply(
+      X = datos$Laboratorio_Dosis,
+      FUN = function(x) {
+        regmatches(
+          x,
+          regexpr(
+            "(Sinovac|Pfizer|Astrazeneca)",
+            text = x
+          )
+        )
+      }
+    )
+  )
+
+head(datos)
+```
+
+7. Una vez realizado el proceso de limpieza correspondiente, realiza un breve análisis sobre algo que te llame la atención, ya sea con gráficos y/o tablas.
+
+## 7
+
+Para visualizar cual fue el laboratorio que creó la vacuna que más se administró en la población del Uruguay,creamos un grafico de barras para así visualizarlo.
+```{r}
+ggplot(datos, aes(x= laboratorio, y = cantidad, fill = laboratorio)) +
+  geom_bar(stat = "identity") +
+  theme(axis.text.x = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.title.x = element_blank())
+```
+
+
+\newpage
+
+# Ejercicio 2: 
+
+En este ejercicio vamos a trabajar con datos de información turística de cruceros proveniente de [Datos Abiertos](https://catalogodatos.gub.uy/dataset/ministerio-de-turismo-turismo-cruceros).
+
+Para poder aplicar conceptos de `dplyr`, realizamos ciertas modificaciones a los datos originales. En el archivo de excel que se encuentra en EVA, van a encontrar las siguientes hojas:
+
+- **datos**: Tabla maestra con información agregada del gasto por grupo de personas por puerto y nacionalidad.
+- **puertos**: Tabla con información respecto al puerto.
+- **fecha**: Tabla de dimensión donde tienen información de si el día fue feriado, día de semana o feriado, etc.
+- **nacionalidad**: Nacionalidad de la persona que contesta la información del gasto.
+- Metadatos: Metadatos originales de DatosAbiertos.
+
+1. Cargá los datos del gasto de cruceros, debes notar que solamente se necesita cargar la información de la hoja `datos`.
+
+2. Cargá las dimensiones, puerto, fecha y nacionalidad en diferentes `data.frames` o `tibbles`.
+
+## 2
+
+```{r}
+nacionalidad <- datos %>%
+  select(idNacionalidad, Pais) %>%
+  distinct() %>%
+  mutate(
+    Continente = case_when(
+      Pais %in% c("Argentina", "Bolivia", "Brasil", "Chile", "Colombia", "Ecuador", "Paraguay", "Peru", "Uruguay", "Venezuela") ~ "América",
+      Pais %in% c("Alemania", "España", "Francia", "Gran Bretaña", "Italia", "Suecia", "Suiza") ~ "Europa",
+      Pais %in% c("China", "Israel", "Japon") ~ "Asia",
+      TRUE ~ "Otro"
+    )
+  )
+```
+
+```{r}
+fecha <- datos %>%
+  select(idfecha, Fecha) %>%
+  distinct() %>%
+  mutate(
+    DiaDeLaSemana = wday(as.Date(Fecha)),
+    NombreDia = format(as.Date(Fecha), "%A"),
+    EsFindeSemana = ifelse(weekdays(as.Date(Fecha)) %in% c("sábado", "domingo"), TRUE, FALSE),
+    Mes = month(as.Date(Fecha)))
+
+fecha <- fecha %>%
+  mutate(
+    Estacion = case_when(
+      Mes >= 6 & Mes < 9 ~ "Invierno",
+      Mes >= 9 & Mes < 12 ~ "Primavera",
+      Mes >= 12 | Mes < 3 ~ "Verano",
+      Mes >= 3 & Mes < 6 ~ "Otoño")) %>% 
+  select(-Mes)
+```
+
+
+Saco informacion del longitud y latitud del puerto de Montevideo y de Punta del Este de google maps
+```{r}
+puerto <- datos %>%
+  select(idPuerto, Puerto, Pais) %>%
+  distinct() %>%
+  mutate(
+    latitud = rep(c(-34.9020651918522, -34.96386648045188), length.out = n()),
+    longitud = rep(c(-56.20854270255898, -54.95112644612981), length.out = n())
+  )
+```
+
+
+
+3. Considerá que los datos tienen la siguiente estructura:
+
+
+![Esquema de datos](Esquema.png)
+
+
+
+Con lo aprendido sobre `mutating_joins` obtené los datos en una sola tabla, antes debes chequear la cardinalidad de cada relación.
+
+Ejemplo:
+
+- datos(idNacionalidad) -> nacionalidad(idNacionalidad) N:1. 
+
+Esto significa varios a uno, puede ser uno a uno 1:1, varios a varios N:N o uno a varios 1:N.
+
+Complete las siguientes relaciones:
+
+## 3
+- datos(idfecha) -> fecha(idfecha) N:1
+- datos(idPuerto) -> puerto(idPuerto) 1:1
+
+En cada paso debes revisar no tener duplicados, utiliza el argumento `relationship` para verificar la cardinalidad deseada.
+
+4. Revisa la **cantidad de registros por puerto**, ¿es un conjunto de datos balanceado a nivel de puerto?. Hacer el mismo análisis por continente.
+
+## 4
+
+```{r}
+puerto %>% 
+  group_by(Puerto) %>% 
+  count()
+```
+Vemos que es un conjunto balanceado, a nivel de puerto, Montevideo se repite 28 veces y Punta del Este 29.
+
+```{r}
+nacionalidad %>% 
+  group_by(Continente) %>% 
+  count()
+```
+En el caso de los continentes vemos que nos visitan mas turistas en cruceros desde America y Europa, que desde Asia (pasapor por alto la opcion "Otros" ya que desconocemos su procedencia.)
+
+5. ¿En que puerto se realiza el mayor gasto total por persona?. Revisa los metadatos para ver en que moneda se encuentra cada variable referida al gasto.
+
+**Nota:** Pueden existir registros donde se tenga un valor positivo en GastoTotal y TotalPersonas igual a cero, para no tener problemas al dividir modifique la variable TotalPersonas para que sea igual a 1 donde se cumple esta situación.
+
+## 5
+
+```{r}
+gastos <- datos %>%
+  select(Puerto, TotalPersonas, GastoTotal) %>% 
+  mutate(TotalPersonas2 = ifelse(TotalPersonas == 0, 1, TotalPersonas)) %>% 
+  select(-TotalPersonas)
+
+gastos %>% 
+  group_by(Puerto) %>% 
+  summarise(Gasto_por_persona = sum(GastoTotal) / sum(TotalPersonas2))
+  
+```
+6. ¿Se tiene información para cada estación del año?.
+## 6
+Explicitamente no tenemos información de la estación del año, pero como sabemos la fecha y que los cruceros llegan unicamente a Uruguay, podemos deducir en que estacion aproximadamente llega cada crucero. 
+
+7. ¿Existe una relación con el día de la semana y el gasto total?.
+
+## 7
+Para visualizarlo, hacemos un grafico
+```{r}
+diasemana_gastototal <- datos %>% 
+  select(Fecha, GastoTotal) %>% 
+  mutate(DiaDeLaSemana = weekdays(as.Date(Fecha)))
+
+ggplot(diasemana_gastototal, aes(GastoTotal, DiaDeLaSemana)) +
+  geom_point(alpha = 1/5)
+```
+
+No pareciera existir una relacion entre el gasto total y el dia de la semana, lo unico que puedo destacar es que, al parecer, los dias que menos se gasta son los sabados. 
+  
+8. ¿De los componentes del gasto cuál es el que tiene mayor peso?. Realiza el mismo análisis cruzando por alguna variable que le parezca de interés.
+
+## 8
+```{r}
+gastoss <- datos %>% 
+  select(GastoTotal, GastoTours, GastoAlimentacion, GastoShopping, GastoTransporte, GastoOtros) %>% 
+  pivot_longer(cols = -GastoTotal, names_to = "Componente", values_to = "Gasto")
+
+gastoss %>% 
+  group_by(Componente) %>%
+  summarise(Porcentaje = sum(Gasto) / sum(GastoTotal) * 100) %>%
+  arrange(desc(Porcentaje)) %>% 
+  ggplot(aes(x = reorder(Componente, Porcentaje), y = Porcentaje, fill = Componente)) +
+  geom_bar(stat = "identity") +
+  theme_minimal() +
+  theme(axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.title.x = element_blank())
+```
+
+
+
+# Ejercicio 3
+
+
+Replique el comportamiento de `summary` para variables **continuas** con tidyverse. Para ello debes hacer una función `summary_dplyr()` siguiendo los siguientes pasos:
+
+1. La función debe de tener como argumentos:
+
+  - `.data`: Los datos, en general un data.frame o tibble.
+  - `by`: Argumento para agrupar mediante una variable (solamente una, en el caso de múltiples el ejercicio sube su dificultad, aunque si quiere puede hacerlo.)
+  - `fns` una lista **nombrada** similar a la que se utiliza en summarise con múltiples fuciones. 
+
+## 1
+```{r}
+summary_dplyr <- function(.data) {
+  fns <- list()
+  for (i in names(.data)) {
+    columnas <- .data[[i]] 
+    calculos <- c(
+      Min <- min(columnas),
+      Cuantil1 <- quantile(columnas, 0.25),
+      Mediana <- median(columnas),
+      Media <- mean(columnas),
+      Cuantil3 <- quantile(columnas, 0.75),
+      Max <- max(columnas)
+    )
+    fns[[i]] <- calculos 
+  }
+  print(fns)
+}
+```
+
+
+2. Resuma los datos de forma habitual utilizando la lógica de dplyr (group_by, summarise,etc), antes de realizar el ejercicio investigue [Programming with dplyr](Programming with dplyr)
+
+## 2
+```{r}
+summary_dplyr <- function(.data, by, fns) {
+  if (!is.null(by)) {
+    summary_data <- .data %>%
+      group_by({{by}}) %>%
+      summarise(across(where(is.numeric), fns, .names = "{col}_{fn}"))
+  } else {
+    summary_data <- .data %>%
+      summarise(across(where(is.numeric), fns, .names = "{col}_{fn}"))
+  }
+  
+  summary_data_long <- summary_data %>%
+    pivot_longer(cols = -all_of(if (!is.null(by)) {{by}} else NULL), 
+                 names_to = "tipo", 
+                 values_to = "valor") %>%
+    mutate(
+      estadistico = regmatches(
+        tipo,
+        regexpr(
+          pattern = paste0(
+            "(",
+            paste0(names(fns), collapse = "|"),
+            ")"
+          ),
+          tipo
+        )
+      ),
+      variable = regmatches(
+        tipo,
+        regexpr(
+          pattern = "([[:alnum:]]+)(?=_)",
+          tipo,
+          perl = TRUE
+        )
+      ),
+      .keep = "unused"
+    ) %>%
+    relocate(variable, estadistico, valor)
+  
+  return(summary_data_long)
+}
+
+```
+
+
+3. Una vez hecho el resumen, modifique la estructura de tal forma que la salida de correr la función `summary_dplyr()` usando datos de `mtcars` como sigue nos retorne un objeto de tipo `tibble` como sigue.
+
+## 3
+```{r,eval = FALSE}
+summary2(mtcars, by=NULL,fns = list(Min = min, Q25 = ~quantile(., 0.25),
+                                 Median = median, Mean = mean, 
+                                 Q75 = ~quantile(., 0.75), Max = max))
+```
+
+
+![Tabla](T3_E3.png)
+
+
+Para la función puede ser de utilidad el siguiente fragmento de código, antes de usarlo explique su utilidad en el contexto del problema planteado.
+
+```{r,eval = FALSE}
+mutate(
+      estadistico = regmatches(
+        tipo,
+        regexpr(
+          pattern = paste0(
+            "(",
+            paste0(names(fns), collapse = "|"),
+            ")"
+          ),
+          tipo
+        )
+      ),
+      variable = regmatches(
+        tipo,
+        regexpr(
+          pattern = "([[:alnum:]]+)(?=_)",
+          tipo,
+          perl = TRUE
+        )
+      ),
+      .keep = "unused"
+    ) %>%
+    relocate(
+      variable,
+      estadistico,
+      valor
+    )
+```
+
+
+
+
