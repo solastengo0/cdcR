@@ -207,29 +207,42 @@ Nos interesa mantener todas las observaciones de la base de personas, y "pegarle
 
 La base de hogares es `hogares_reco.csv` con alguna función de `dplyr` relacioná estas dos `data.frames` y al nuevo objeto nombralo `presonas_hogar`
 ```{r}
-seleccionados <- Hogares_reco %>% 
+seleccionados <- hogares_reco %>% 
   select(nform, dpto_cod, a4, a4a)
 
 personas_hogar <- left_join(personas_reco, seleccionados, by = "nform" )  
 
-head(personas_reco)
+head(personas_hogar)
 ```
 
 **3.e)** (7 Puntos) Recodificá la variable `a4` (propiedad de la vivienda) de `personas_hogar` usando `case_match`  guardá los datos en el objeto  `personas_recode` como sigue
 
-- 1	`prop_vivter_pagando`
-- 2	`prop_vivter`
-- 3	`prop_viv_pagando`
-- 4	`prop_viv`
-- 5	 `alquila`
-- 6	`ocupa_dep`
-- 7	`ocupa_gr`
-- 8	`ocupa_noper`
-- 9	`pension`
-- 10	`otro`
-- `ns/nc` "NA"
+
+```{r}
+personas_recode <- personas_hogar %>% 
+  mutate(prop_vivienda =  case_match(a4,
+                       "1" ~ "prop_vivter_pagando",
+                       "2" ~  "prop_vivter",
+                       "3" ~  "prop_viv_pagando" ,
+                       "4" ~ "prop_viv" ,
+                        "5" ~ "alquila" ,
+                       "6" ~ "ocupa_dep" ,
+                       "7" ~ "ocupa_gr",
+                      "8" ~  "ocupa_noper" ,
+                       "9" ~ "pension" ,
+                       "10" ~ "otro" ,
+                       "ns_nc" ~ "NA" ))
+                     
+```
+
 
 Usando `ggplot2` hacé un gráfico de barras con la distribución de dicha variable indicando la más frecuente y en caso que las etiquetas no se vean bien proponé alguna forma de mejorarlo visualmente.
+
+```{r}
+ggplot(personas_recode, aes(y=prop_vivienda)) +
+  geom_bar()
+```
+
 
 **3.f)** (10 Puntos) Mediante un gráfico describí como se distribuye la variable `a4a` por departamento en distintos paneles (4 columnas y dos filas), notá que deberá convertirla a numérica y no considerar los NA.
 
@@ -238,6 +251,17 @@ Usando `ggplot2` hacé un gráfico de barras con la distribución de dicha varia
 3. Cambiá el nombre de la leyenda de color a “Depto” usando las función de tipo `scale_aes_type` apropiada.
 4. Cambiá la posición de la leyenda en la parte inferior del gráfico usando theme, el título del eje x e y de color darkgray y tamaño 12, el título y texto de la leyenda también de tamaño 12 y con color darkgray.
 5. Incluí un caption a tu figura y una descripción de lo que ves en ella, algo interesante que surja del gráfico.
+
+```{r}
+personas_recode %>% 
+  filter(!is.na(a4a)) %>% 
+  select(a4a, dpto_cod) %>% 
+  ggplot(aes(a4a, dpto_cod)) +
+  geom_point() +
+  facet_wrap(~dpto_cod)
+
+```
+
 
 
 # Ejercicio 4 (Popurrí)
