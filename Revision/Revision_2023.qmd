@@ -55,21 +55,15 @@ mtcars[mtcars$cyl == 8, ]
 ```
 
 ```{r}
-mtcars[-1:5, ]
+mtcars[-c(1:5), ]
 ```
 
 ```{r}
-mtcars[mtcars$cyl <= 6]
-
-mtcars %>% 
-  filter(cyl <= 6)
+mtcars[mtcars$cyl <= 6,]
 ```
 
 ```{r}
-mtcars[mtcars$cyl == 4 | 2, ]
-
-mtcars %>% 
-  filter(cyl %in% c(4,2))
+mtcars[mtcars$cyl == 4 | mtcars$cyl == 2, ]
 ```
 
 
@@ -81,11 +75,31 @@ Hay un error ya que al hacer `mtcars[1:30]` le estamos pidiendo a R que nos devu
 **2.c)**  (10 Puntos) Usando un for loop recodificá los valores del siguiente vector `c(2, 8, 5, 7, 2, 3, 1, NA)` al que deberás llamar `v_orig` como 1 es 'Azul', 2 es 'Verde', 3 es 'Amarillo', 4 es 'Rojo', 5 es 'Violeta', NA es NA y el resto como 'Otro'. El vector resultantes  deberá  ser`c("Verde", "Otro", "Violeta", "Otro", "Verde", "Amarillo", "Azul", NA)` al que debes guardar en el objeto  `v_recod`
 ```{r}
 v_orig <- c(2, 8, 5, 7, 2, 3, 1, NA)
+v_recod <- c()
 for (i in 1:length(v_orig)) {
-  if (i == 1) { 
-   v_orig[i]== "Azul"
+  if (is.na(v_orig[i])) { 
+    v_recod <- c(v_recod, NA)
+  }
+  else if (v_orig[i] == 1) {
+    v_recod <- c(v_recod, "Azul")
+  }
+  else if (v_orig[i] == 2) {
+    v_recod <- c(v_recod, "Verde")
+  }
+  else if (v_orig[i] == 3) {
+     v_recod <- c(v_recod, "Amarillo")
+  }
+  else if (v_orig[i] == 4) {
+     v_recod <- c(v_recod, "Rojo")
+  }
+  else if (v_orig[i] == 5) {
+     v_recod <- c(v_recod, "Violeta")
+  }
+  else {
+     v_recod <- c(v_recod, "otro")
+  }
 }
-}
+print(v_recod)
 ```
 
 
@@ -93,7 +107,56 @@ for (i in 1:length(v_orig)) {
 Ahora incorporá lo anterior en un loop que sirva para cualquier vector numérico 
 y si el vector no es numérico que frene e indique un error con sentido.
 
+```{r}
+vector_recod <- function(vector){
+  v_recod <- c()
+for (i in 1:length(vector)) {
+  if (!is.numeric(vector)) {
+    return("El vector no es numerico, no es posible recodificarlo.")
+  }
+  else if (is.na(vector[i])) { 
+    v_recod <- c(v_recod, NA)
+  }
+  else if (vector[i] == 1) {
+    v_recod <- c(v_recod, "Azul")
+  }
+  else if (vector[i] == 2) {
+    v_recod <- c(v_recod, "Verde")
+  }
+  else if (vector[i] == 3) {
+     v_recod <- c(v_recod, "Amarillo")
+  }
+  else if (vector[i] == 4) {
+     v_recod <- c(v_recod, "Rojo")
+  }
+  else if (vector[i] == 5) {
+     v_recod <- c(v_recod, "Violeta")
+  }
+  else {
+     v_recod <- c(v_recod, "otro")
+  }
+}
+print(v_recod)
+}
+
+```
+
+
 **2.d)**  (7 Puntos) Implementá una función que extraiga la diagonal principal de una matriz. Debes comprobar que se comporta como la función `diag(x)`, donde `x` es una matriz.
+
+```{r}
+diagonal <- function(matriz) {
+  if (!is.matrix(matriz)) {
+    return("La entrada no es una matriz")
+  }
+  diag <- c()
+  for (i in 1:nrow(matriz)) {
+    diag <- c(diag, matriz[i,i])
+  }
+  return(diag)
+}
+```
+
 
 
 **2.e)**  (5 Puntos) ¿Qué propiedad importante de `&&` hace  funcionar a `f1`?
@@ -111,6 +174,9 @@ f1 <- function(x) {
 }
 ```
 
+&& evalua de izquierda a derecha, y si nota que una de las condiciones es falsa, deja de evaluar y devuelve FALSE, es decir si x resulta ser null, no va a evaluar si el largo es 1 o si x es mayor a 0. 
+En cambio & evalua todas las condiciones sin importar el resultado de las demas.
+En este caso nos interesa saber el resultado de cada condicion por eso el comportamiento de && no es deseable.
 
 # Ejercicio 3 (tidyverse)
 ## (35 Puntos){-}
@@ -146,6 +212,12 @@ Tiene la variable `nform` (número de formulario) que permite identificar al hog
 
 **Todas las respuestas a este problema deberán ser respondidas con funciones de algún paquete de `tidyverse`**
 
+```{r}
+library(tidyverse)
+library(ggplot2)
+```
+
+
 Todas las transformaciones y recodificaciones de variables que se hicieron en la Actividad 12 están en el conjunto de datos que vamos a trabajar para personas.
 
 Trabajaremos solamente con las siguentes variables y sus nombres:
@@ -169,6 +241,16 @@ Trabajaremos solamente con las siguentes variables y sus nombres:
 
 
 **3.a)** (1 Punto) Usando la función `read_csv` del paquete `readr` cargá la base de datos `persona_recode_ed.csv` que se encuentra disponible en el EVA y a estos datos nombralos  `personas`. Usá la función  `read_csv()` y `here()` para asegurar la reproducibilidad.
+```{r}
+getwd()
+
+setwd("C:/Users/asten/cdcR/cdcR")
+
+personas_recode_ed <- read_csv("C:/Users/asten/cdcR/cdcR/Revision/personas_recode_ed.csv")
+
+View(personas_recode_ed)
+
+```
 
 
 **3.b)**(5 Puntos) La variable `sexo` tiene tres valores, recodificala usando la función `case_when` para que el 1 sea `Hombre` el 2 sea `Mujer` y 9 sea `NS/NC` (no sabe). Guardá los nuevos datos en `personas_reco`. La nueva variable nombrala `sexo_reco`
@@ -186,6 +268,8 @@ personas_reco <- personas_recode_ed %>%
 **3.c)** (7 Puntos) Usando funciones de `dplyr` respondé ¿Cuál es la proporción de personas según `sexo_reco`?
 
 ```{r, options(xtable.comment = FALSE)}
+library(xtable)
+
 tabla <- xtable(
   personas_reco %>% 
   group_by(sexo) %>% 
@@ -206,6 +290,16 @@ Tenemos está información en la **base de Hogares** y una variable de macheo qu
 Nos interesa mantener todas las observaciones de la base de personas, y "pegarle" el departamento, `a4` y `a4a`. 
 
 La base de hogares es `hogares_reco.csv` con alguna función de `dplyr` relacioná estas dos `data.frames` y al nuevo objeto nombralo `presonas_hogar`
+
+```{r}
+getwd()
+
+setwd("C:/Users/asten/cdcR/cdcR")
+
+hogares_reco <- read_csv("C:/Users/asten/cdcR/cdcR/Revision/hogares_reco.csv")
+```
+
+
 ```{r}
 seleccionados <- hogares_reco %>% 
   select(nform, dpto_cod, a4, a4a)
@@ -253,13 +347,30 @@ ggplot(personas_recode, aes(y=prop_vivienda)) +
 5. Incluí un caption a tu figura y una descripción de lo que ves en ella, algo interesante que surja del gráfico.
 
 ```{r}
-personas_recode %>% 
-  filter(!is.na(a4a)) %>% 
-  select(a4a, dpto_cod) %>% 
-  ggplot(aes(a4a, dpto_cod)) +
-  geom_point() +
-  facet_wrap(~dpto_cod)
+library(paletteer)
 
+personas_recode %>%
+  filter(!is.na(a4a)) %>% 
+  mutate(a4a = as.numeric(a4a)) %>%
+  ggplot( aes(x = factor(dpto_cod), y = a4a, fill = dpto_cod)) +
+  geom_boxplot(alpha = 0.7) +
+  facet_wrap(~ dpto_cod, ncol = 4, nrow = 2) +
+  scale_x_discrete(name = "Departamento", breaks = NULL) +
+  scale_y_continuous(name = "Monto de alquiler") +
+  scale_color_paletteer_d("viridis::viridis") +
+  scale_fill_discrete(name = "Depto") +
+  theme(
+   legend.position = "bottom",
+    axis.title.x = element_text(color = "darkgray", size = 12),
+    axis.title.y = element_text(color = "darkgray", size = 12),
+    legend.title = element_text(color = "darkgray", size = 12),
+    legend.text = element_text(size = 12),
+    strip.text = element_text(size = 12)
+  ) +
+  labs(caption = "El monto de alquiler es mas bajo en Artigas y mas alto en Montevideo.
+En Montevideo se ve que hay valores atipicos que son muy altos, 
+es decir, hay alquileres que son muy elevados con respecto a los de la
+mayoria, es en el unico departamento que sucede.")
 ```
 
 
@@ -279,6 +390,7 @@ c) Datos, mapeo estético y modelo estadístico
 
 d) Datos, mapeo estético y temas 
 
+Respuesta : C
 
 
 **4.b)**(5 Puntos) Indica cuál de las opciones describe mejor lo que hace la función
@@ -294,7 +406,38 @@ b. Calcula una secuencia de números al cuadrado
 c. Calcula el producto de a por 2
 d. Calcula una secuencia de números al cuadrado para los valores positivos hasta a
 
+Respuesta : B
 
 
 **4.c)** (10 Puntos) Hacé una función  llamada `simulaplot` que tenga como argumentos `n` tamaño de muestra, `sigma` el desvio y `forma`. Esta función simula datos para distintos tamaños de muestra con distinta media y desvio de una distribución normal usando `rnorm` y simula la misma cantidad de observaciones n de una distribución con `rgamma` cambiando el parámetro de forma. Como resultado de esta función se hace un diagrama de dispersión (usando `ggplot2`) con `x` los datos simulados normales y en `y` los datos simulados de la gamma.
 A su vez si el argumento es `sigma` es negativo la función no debe ser evaluada y debe imprimir el mensaje "sigma debe ser negativo".
+
+```{r}
+simulaplot <- function(n, sigma, forma) {
+  if (sigma < 0) {
+    stop("sigma debe ser positivo")
+  }
+  
+  
+  media <- runif(1, min = -10, max = 10)  
+  datos_normales <- rnorm(n, mean = media, sd = sigma)
+  
+  
+  datos_gamma <- rgamma(n, shape = forma)
+  
+  
+  df <- data.frame(x = datos_normales, y = datos_gamma)
+  
+   ggplot(df, aes(x = x, y = y)) +
+    geom_point() +
+    labs(
+      title = "Diagrama de dispersión de datos simulados",
+      x = "Datos Normales",
+      y = "Datos Gamma"
+    ) +
+    theme_minimal()
+}
+
+simulaplot(100, 2, 3)
+```
+
