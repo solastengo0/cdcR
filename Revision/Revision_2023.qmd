@@ -242,12 +242,9 @@ Trabajaremos solamente con las siguentes variables y sus nombres:
 
 **3.a)** (1 Punto) Usando la función `read_csv` del paquete `readr` cargá la base de datos `persona_recode_ed.csv` que se encuentra disponible en el EVA y a estos datos nombralos  `personas`. Usá la función  `read_csv()` y `here()` para asegurar la reproducibilidad.
 ```{r}
-getwd()
-
-setwd("C:/Users/asten/cdcR/cdcR")
-
-personas_recode_ed <- read_csv("C:/Users/asten/cdcR/cdcR/Revision/personas_recode_ed.csv")
-
+library(readr)
+library(here)
+personas_recode_ed <- read_csv(here:here("T:/cdcR/Revision/personas_recode_ed.csv"))
 View(personas_recode_ed)
 
 ```
@@ -292,11 +289,9 @@ Nos interesa mantener todas las observaciones de la base de personas, y "pegarle
 La base de hogares es `hogares_reco.csv` con alguna función de `dplyr` relacioná estas dos `data.frames` y al nuevo objeto nombralo `presonas_hogar`
 
 ```{r}
-getwd()
-
-setwd("C:/Users/asten/cdcR/cdcR")
-
-hogares_reco <- read_csv("C:/Users/asten/cdcR/cdcR/Revision/hogares_reco.csv")
+library(readr)
+hogares_reco <- read_csv(here::here("T:/cdcR/Revision/hogares_reco.csv"))
+View(hogares_reco)
 ```
 
 
