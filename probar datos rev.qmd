@@ -79,4 +79,4 @@ hogares <- hogares %>%
 
 head(hogares)
 ```
-
+ 
