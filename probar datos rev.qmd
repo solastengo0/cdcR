@@ -1,0 +1,82 @@
+---
+title: "Probar datos rev."
+author: "Sol Astengo"
+format: pdf
+---
+
+```{r}
+library(here)
+library(readxl)
+
+base_de_hogares_y_personas_para_terceros_eutic_2019_v_2 <- read_excel(
+  here::here(
+    "Revision/base-de-hogares-y-personas-para-terceros-eutic-2019-v.2.xlsx"
+    ))
+ 
+View(base_de_hogares_y_personas_para_terceros_eutic_2019_v_2)
+```
+
+```{r}
+diccionario_de_variables_eutic_2019 <- read_excel(
+  here::here(
+    "Revision/diccionario-de-variables-eutic-2019.xls"
+    ))
+
+View(diccionario_de_variables_eutic_2019)
+```
+```{r}
+library(tidyverse)
+
+hogares <- base_de_hogares_y_personas_para_terceros_eutic_2019_v_2 %>%
+  mutate(across(
+    .cols = c(d21_15,
+              d21_15_1,
+              d21_15_3,
+              d21_15_5,
+              d21_16,
+              d21_16_1,
+              d21_16_2,
+              B_2,
+              B_2_1_1,
+              B_2_1_2,
+              B3,
+              B3_1,
+              B4,
+              B4_1,
+              B5_1,
+              B5_2,
+              B5_3,
+              B5_4,
+              B6_2
+              ), 
+    .fns = ~ case_when(
+      . == 1 ~ "Si",
+      . == 2 ~ "No",
+      TRUE ~ as.character(.)
+    )
+  ))
+
+head(hogares)
+```
+
+```{r}
+hogares <- hogares %>% 
+  mutate(B6 = case_match(
+    B6,
+    1 ~ "Si",
+    2 ~ "No",
+    3 ~ "No sabe",
+    4 ~ "No esta en uso"
+  ))
+
+hogares <- hogares %>% 
+  mutate(B6_1 = case_match(
+    B6_1,
+    1 ~ "Si",
+    2 ~ "No",
+    3 ~ "No sabe"
+  ))
+
+head(hogares)
+```
+
