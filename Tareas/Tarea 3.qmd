@@ -35,6 +35,28 @@ Si un ejercicio no lo pudiste realizar pero intentaste diferentes formas **no** 
 
 # Ejercicio 1: Otra vez datos de COVID
 
+\fbox{\begin{minipage}{45em}
+\textbf{Reproducibilidad}
+Agregue paquetes y leer los datos, es importante que el documento compile!
+\end{minipage}}
+
+```{r}
+
+# Agregado ML
+
+library(tidyverse)
+library(here)
+library(readxl)
+actos_vacunales <- read_excel(
+  here(
+    "Tareas",
+    "actos_vacunales.xlsx"
+  )
+)
+
+```
+
+
 1. Ingrese a Catalogo de Datos abiertos y busque el dataset **Vacunación por Covid-19**.
 
     Una vez allí encontrará diferentes archivos, en esta instancia nos concentraremos en el **Histórico de actos vacunales**. 
@@ -107,6 +129,10 @@ summarise(
   )
 ```
 
+\fbox{\begin{minipage}{45em}
+\textbf{El resultado es correcto, pero se esperaba utilizar el across}
+La idea era resumir por anio y anio mes (groupby) y utilizando el summarise junto al across.
+\end{minipage}}
 
 5. En el formato actual, ¿es posible operar de forma ordenada?. En caso negativo realiza las transformaciones correspondientes.
 
@@ -175,6 +201,14 @@ ggplot(datos, aes(x= laboratorio, y = cantidad, fill = laboratorio)) +
         axis.title.x = element_blank())
 ```
 
+\fbox{\begin{minipage}{45em}
+¿Y el orden de las barras?
+\end{minipage}}
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 1:}
+Faltan algunas partes y otras el procedimiento no es el correcto, mira la solución. 20/35.
+\end{minipage}}
 
 \newpage
 
@@ -192,11 +226,18 @@ Para poder aplicar conceptos de `dplyr`, realizamos ciertas modificaciones a los
 
 1. Cargá los datos del gasto de cruceros, debes notar que solamente se necesita cargar la información de la hoja `datos`.
 
+
+\fbox{\begin{minipage}{45em}
+\textbf{Falta cargar los datos}
+Mira la solución para ver como hacerlo.
+\end{minipage}}
+
 2. Cargá las dimensiones, puerto, fecha y nacionalidad en diferentes `data.frames` o `tibbles`.
 
 ## 2
 
 ```{r}
+#| eval: false
 nacionalidad <- datos %>%
   select(idNacionalidad, Pais) %>%
   distinct() %>%
@@ -210,7 +251,10 @@ nacionalidad <- datos %>%
   )
 ```
 
+
+
 ```{r}
+#| eval: false
 fecha <- datos %>%
   select(idfecha, Fecha) %>%
   distinct() %>%
@@ -233,6 +277,7 @@ fecha <- fecha %>%
 
 Saco informacion del longitud y latitud del puerto de Montevideo y de Punta del Este de google maps
 ```{r}
+#| eval: false
 puerto <- datos %>%
   select(idPuerto, Puerto, Pais) %>%
   distinct() %>%
@@ -243,6 +288,11 @@ puerto <- datos %>%
 ```
 
 
+
+\fbox{\begin{minipage}{45em}
+\textbf{Falta carga de datos}
+¡En la tablas de dimensión tenias esta información!. En cada hoja del excel se podía sacar la misma información. Los objetos con los cual operas no los puedo reproducir ya que no se como los cargaste y/o a que archivo apuntan.
+\end{minipage}}
 
 3. Considerá que los datos tienen la siguiente estructura:
 
@@ -265,6 +315,10 @@ Complete las siguientes relaciones:
 - datos(idfecha) -> fecha(idfecha) N:1
 - datos(idPuerto) -> puerto(idPuerto) 1:1
 
+\fbox{\begin{minipage}{45em}
+No, ambas son N:1
+\end{minipage}}
+
 En cada paso debes revisar no tener duplicados, utiliza el argumento `relationship` para verificar la cardinalidad deseada.
 
 4. Revisa la **cantidad de registros por puerto**, ¿es un conjunto de datos balanceado a nivel de puerto?. Hacer el mismo análisis por continente.
@@ -272,6 +326,7 @@ En cada paso debes revisar no tener duplicados, utiliza el argumento `relationsh
 ## 4
 
 ```{r}
+#| eval: false
 puerto %>% 
   group_by(Puerto) %>% 
   count()
@@ -279,6 +334,7 @@ puerto %>%
 Vemos que es un conjunto balanceado, a nivel de puerto, Montevideo se repite 28 veces y Punta del Este 29.
 
 ```{r}
+#| eval: false
 nacionalidad %>% 
   group_by(Continente) %>% 
   count()
@@ -292,6 +348,7 @@ En el caso de los continentes vemos que nos visitan mas turistas en cruceros des
 ## 5
 
 ```{r}
+#| eval: false
 gastos <- datos %>%
   select(Puerto, TotalPersonas, GastoTotal) %>% 
   mutate(TotalPersonas2 = ifelse(TotalPersonas == 0, 1, TotalPersonas)) %>% 
@@ -311,6 +368,7 @@ Explicitamente no tenemos información de la estación del año, pero como sabem
 ## 7
 Para visualizarlo, hacemos un grafico
 ```{r}
+#| eval: false
 diasemana_gastototal <- datos %>% 
   select(Fecha, GastoTotal) %>% 
   mutate(DiaDeLaSemana = weekdays(as.Date(Fecha)))
@@ -325,6 +383,7 @@ No pareciera existir una relacion entre el gasto total y el dia de la semana, lo
 
 ## 8
 ```{r}
+#| eval: false
 gastoss <- datos %>% 
   select(GastoTotal, GastoTours, GastoAlimentacion, GastoShopping, GastoTransporte, GastoOtros) %>% 
   pivot_longer(cols = -GastoTotal, names_to = "Componente", values_to = "Gasto")
@@ -341,6 +400,11 @@ gastoss %>%
         axis.title.x = element_blank())
 ```
 
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 2:}
+No puede reproducir tus resultados, pero viendo el código tenias cosas coherentes, a excepción de que los datos no son balanceados por puerto mira la solución. 20/35.
+\end{minipage}}
 
 
 # Ejercicio 3
@@ -427,7 +491,7 @@ summary_dplyr <- function(.data, by, fns) {
 
 ## 3
 ```{r,eval = FALSE}
-summary2(mtcars, by=NULL,fns = list(Min = min, Q25 = ~quantile(., 0.25),
+summary_dplyr(mtcars, by=NULL,fns = list(Min = min, Q25 = ~quantile(., 0.25),
                                  Median = median, Mean = mean, 
                                  Q75 = ~quantile(., 0.75), Max = max))
 ```
@@ -470,4 +534,15 @@ mutate(
 
 
 
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen ejercicio 3:}
+Te falto pivotearlo devuelta para que quede como se esperaba. 20/30.
+\end{minipage}}
+
+
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen Tarea 3:}
+Mira los comentarios y para la revisión (y de acá hasta siempre) intenta que tus resultados sean reporoducibles. 60/100.
+\end{minipage}}
 
