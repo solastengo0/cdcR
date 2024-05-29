@@ -79,4 +79,78 @@ hogares <- hogares %>%
 
 head(hogares)
 ```
+```{r}
+hogares <- hogares %>% 
+  mutate(DOMDEPARTAMENTO = case_match(
+    DOMDEPARTAMENTO,
+    1 ~ "Montevideo",
+    3 ~ "Canelones",
+    4 ~ "Cerro largo",
+    5 ~ "Colonia",
+    6 ~ "Durazno",
+    8 ~ "Florida",
+    10 ~ "Maldonado",
+    11 ~ "Paysandu",
+    12 ~ "Rio Negro",
+    13 ~ "Rivera",
+    14 ~ "Rocha",
+    16 ~ "San Jose",
+    18 ~ "Tacuarembo"
+  )) %>% 
+  rename(Departamento = DOMDEPARTAMENTO)
+
+head(hogares)
+```
  
+```{r}
+base_hogares_y_personas_eutic_2016 <- read_excel(here::here("Revision/base-hogares-y-personas-eutic-2016.xlsx"))
+
+View(base_hogares_y_personas_eutic_2016)
+```
+
+```{r}
+diccionario_de_variables_eutic_2016 <- read_excel(here::here("Revision/diccionario-de-variables-eutic-2016.xls"))
+
+View(diccionario_de_variables_eutic_2016)
+```
+```{r}
+base_hogares_y_personas_eutic_2016 <- base_hogares_y_personas_eutic_2016 %>% 
+  mutate(dpto = case_match(
+    dpto,
+    1 ~ "Montevideo",
+    2 ~ "Artigas",
+    3 ~ "Canelones",
+    4 ~ "Cerro largo",
+    5 ~ "Colonia",
+    6 ~ "Durazno",
+    7 ~ "Flores",
+    8 ~ "Florida",
+    9 ~ "Lavalleja",
+    10 ~ "Maldonado",
+    11 ~ "Paysandu",
+    12 ~ "Rio Negro",
+    13 ~ "Rivera",
+    14 ~ "Rocha",
+    15 ~ "Salto",
+    16 ~ "San Jose",
+    17 ~ "Soriano",
+    18 ~ "Tacuarembo",
+    19 ~ "Treinta y Tres" 
+      )) 
+
+head(base_hogares_y_personas_eutic_2016)
+```
+
+```{r}
+base_hogares_y_personas_eutic_2016 <- base_hogares_y_personas_eutic_2016 %>% 
+  mutate(across(where(~ all(. %in% c(0, 1, 2, 3))), ~ case_when(
+    . == 0 ~ 0,
+    . == 1 ~ "Si",
+    . == 2 ~ "No",
+    . == 3 ~ "No sabe",
+     TRUE ~ as.character(.)
+  )))
+
+head(base_hogares_y_personas_eutic_2016)
+```
+
