@@ -34,6 +34,7 @@ Recordar que para que tengas la última versión de tu repositorio debes hacer `
 
 **1.6)** (2 Puntos) Presentá tu código de forma ordenada así como las respuestas a cada pregunta.
 
+\textcolor{violet}{Tu revisión es reproducible, tu repo está ordenado y tu código también. (10 PUNTOS)}
 
 # Ejercicio 2 (R Base)
 ## (25 Puntos){-}
@@ -51,13 +52,14 @@ datos <- data.frame(var1,var2,var3)
 head(datos)
 ```
 
-
+\textcolor{violet}{ (3 PUNTOS)}
 
 **2.2** (2 Puntos)  Usando R base, seleccioná del conjunto datos la tercera columna en base a su nombre (`var3`)
 ```{r}
 datos$var3
 ```
 
+\textcolor{violet}{ (2 PUNTOS)}
 
 **2.3** (5 Puntos) Usando R base, seleccioná las filas de `datos` donde `var1` es 3, `var2` es medio y `var3` es FALSE.
 ```{r, eval = FALSE}
@@ -70,16 +72,21 @@ datos(
 ```
 
 
+\textcolor{violet}{ Cada condición por separado está bien, pero no corre porque tenés paréntesis mal, ver solución (3 PUNTOS)}
+
 **2.4** (3 Puntos) Usando R base, seleccioná las filas donde `var2` toma los valores medio y alto
 ```{r, eval=FALSE}
 datos[datos$var2 %in% c("medio","alto"),]
 ```
+
+\textcolor{violet}{ (3 PUNTOS)}
 
 
 
 **2.5** (2 Puntos) Hacer una tabla que cuente la cantidad de observaciones para cada combinación de `var2` y `var3`
 
 
+\textcolor{violet}{ SIN HACER}
 
 **2.6** (10 Puntos) Usando un for loop generá una nueva variable en el objeto `datos` llamada `var4` que valga 1 si (`var2` es alto y `var3` es TRUE) o (`var2` es medio y `var3` es TRUE)  y vale 0 en otro caso
 ```{r, eval=FALSE}
@@ -97,6 +104,7 @@ return(datos$var4)
 ```
 
 
+\textcolor{violet}{Hay algunos detalles en la implementación, ver solución. (7 PUNTOS)}
 
 
 
@@ -120,7 +128,7 @@ eutic <- read_excel(
     "Revision/eutic.xlsx"
     ))
  
-View(eutic)
+# View(eutic)
 ```
 
 ```{r}
@@ -129,8 +137,10 @@ diccionario <- read_excel(
     "Revision/diccionario.xls"
     ))
 
-View(diccionario)
+#View(diccionario)
 ```
+
+\textcolor{violet}{ (2 PUNTOS)}
 
 **3.2** (2 Puntos)
 
@@ -142,6 +152,8 @@ tic_red <- eutic %>%
   select(C7:C9,C14_1:C14_18)
 head(tic_red)
 ```
+
+\textcolor{violet}{ (2 PUNTOS)}
 
 
 De ahora en más trabajaremos con el conjunto de datos reducidos `tic_red`
@@ -168,6 +180,7 @@ tic_red %>%
   
 ```
 
+\textcolor{violet}{ (5 PUNTOS)}
 
 
 **3.4** (7 Puntos)
@@ -200,6 +213,8 @@ head(tic_reco)
 
 ```
 
+
+
 ```{r}
 tic_reco %>% 
   select(usoint) %>% 
@@ -210,7 +225,7 @@ tic_reco %>%
   scale_y_continuous(name = "Cantidad de personas") 
 ```
 
-
+\textcolor{violet}{ (7 PUNTOS)}
 
 **3.5** (4 puntos)
 Modifique el gráfico anterior para obtener las barras en términos de **proporción** en vez de cantidad modificando las leyendas de los ejes de forma apropiada.
@@ -224,7 +239,7 @@ tic_reco %>%
   scale_x_discrete(name = "Usa Internet") +
   scale_y_continuous(name = "Porcentje de personas") 
 ```
-
+\textcolor{violet}{Era en proporción, coherente   (4 PUNTOS)}
 
 **3.6** (4 Puntos) 
 Utilizando funciones de `dplyr` respondé ¿Qué proporción de personas que utilizan internet son Mujeres ?
@@ -236,6 +251,8 @@ tic_reco %>%
   mutate(porcentaje = (n/sum(n))*100)
 ```
 Del 100% de las personas que usan internet el 57,5% aprox. son mujeres.
+
+\textcolor{violet}{ Hay que filtrar las que usan internet (3 PUNTOS)}
 
 **3.7** (6 Punto)
 
@@ -261,6 +278,7 @@ tic_reco %>%
   group_by(sexo) %>% 
   summarise(Promedio_edad = mean(C8))
 ```
+\textcolor{violet}{ Visualización apropiada, comentario deberia decir mediana y no media ya que se lo que aprece en el boxplot. Resumen correcto (6 PUNTOS)}
 
 
 **3.8** (5 Puntos)
@@ -280,8 +298,12 @@ final <- tic_red %>%
 
 head(final)
 ```
+\textcolor{violet}{ Ver solución (2 PUNTOS)}
+
 
 \textbf{Nota: Con solo re-codificar la variable es suficiente, no es necesario transformarlo en factor aunque si querés podés hacerlo.}
+
+
 
 
 
@@ -317,12 +339,17 @@ Comprobá que el resultado de la función sea
 
 `pedidos(c("A","B"), 1:3)= Argumento no numérico`
 
+\textcolor{violet}{ Detalles en las condiciones (12 PUNTOS)}
+
 
 **4.2** (5 Puntos) 
 
 Generá un vector numérico de 24 valores simulados de una normal con media 20 y desvío 2 usando `rnorm` y nombralo `randnorm` y otro vector de la misma longitud generados con `rbinom` con probabilidad 0.5 y número de eventos posibles 10 nombrá al vector como  `randbin`.
 
 Utilizando un `while` hacé la suma de los dos vectores (`randnorm` y `randbin`)
+
+\textcolor{violet}{ SIN HACER}
+
 
 
 **4.3** (2.5 Puntos) En clase vimos distintas visualizaciones para variables categóricas y mencionamos como posibles el gráfico de barras y el gráficos de torta.
@@ -333,20 +360,28 @@ En un grafico de torta es más dificil persivir los datos de manera confiable, l
 Es mas sencillo que una persona falle al intentar deducir los valores de un grafico de torta a que lo intente en un grafico de barras.
 
 
+\textcolor{violet}{ 2 PUNTOS}
+
 **4.4** (2.5 Puntos)
 
 ¿Porqué es necesario utilizar `aspect.ratio = 1` en un diagrama de dispersión?
 
+\textcolor{violet}{ SIN HACER}
 
 **4.5** (2.5 Puntos)
 
 ¿Con tus palabras definí qué es la investigación reproducible y mencioná alguna herramienta que lo facilita y porqué?
 
 
+\textcolor{violet}{ SIN HACER}
+
 **4.6** (2.5 Puntos) 
 
 ¿Con tus palabras definí qué es la ciencia de datos y qué rol tiene la estadística en ella? 
 
+\textcolor{violet}{ SIN HACER}
 
+
+\textcolor{violet}{ TOTAL DE PUNTOS 73}
 
 
