@@ -18,6 +18,7 @@ plotOutput(outputId = "hist")
 )
 server <- function(input, output){
 output$hist <- renderPlot({
+  
 ggplot(data.frame(rnorm(input$cant)), aes(rnorm(input$cant))) +
     geom_histogram()
 })
@@ -32,15 +33,9 @@ library(shiny)
 library(ggplot2)
 ui <- fluidPage(
   sliderInput(inputId = "cant",
-              label = "tamaño muestral:",
-              min = 1,
-              max = 500,
-              value = 30),
+              label = "tamaño muestral:", min = 1, max = 500, value = 30),
   plotOutput(outputId = "hist"),
-  numericInput(inputId = "media",
-               label = "media",
-               value = 0
-  ),
+  numericInput(inputId = "media", label = "media", value = 0),
   numericInput(inputId = "desvio",
                label = "desvio",
                value = 0
@@ -64,7 +59,36 @@ shinyApp(ui, server)
 ```
 
 # Pregunta 3
-```{r, eval=FALSE}
 
+## Paso 1
+```{r, eval=FALSE}
+ui <- fluidPage(
+  sliderInput(inputId = "cant",
+              label = "tamaño muestral:",
+              min = 1, max = 500, value = 30),
+  selectInput('distri', 'distribución', c("Gamma", "Normal")),
+  plotOutput("hist")
+  )
+```
+
+## Paso 2
+```{r, eval=FALSE}
+server <- function(input, output){
+output$hist <- renderPlot({
+if (input$distri == "Normal") {
+dist <- data.frame(x = rnorm(input$cant))
+gg <- dist %>%
+ggplot(aes(x)) + geom_histogram(binwidth = 0.25)
+print(gg)
+}else{
+dist <- data.frame(x = rgamma(
+n = input$cant, shape = 1 ))
+gg <- dist %>%
+ggplot(aes(x) ) + geom_histogram(binwidth = 0.25)
+print(gg)
+ }
+ })
+}
+shinyApp(ui, server)
 ```
 
