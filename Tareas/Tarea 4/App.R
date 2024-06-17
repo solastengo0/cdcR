@@ -1,6 +1,6 @@
 library(shiny)
 library(tidyverse)
-library(DT)
+library(DT) 
 
 propinas <- read_csv("propina.csv")
 
