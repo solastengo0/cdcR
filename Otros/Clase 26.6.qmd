@@ -1,0 +1,65 @@
+---
+title: "Clase 26/6"
+author: "Sol Astengo"
+format: pdf
+---
+
+```{r}
+library(readr)
+library(here)
+indiana_data <- read_csv(here("Datos/indiana_data.csv"))
+View(indiana_data)
+```
+```{r}
+library(ggmosaic)
+ggplot(indiana_data) +
+  geom_mosaic(aes(x = product(bad_loan, term), fill = bad_loan)) +
+                labs(title = 'f(bad_loan | term) f(term)')
+```
+
+```{r}
+ggplot(indiana_data) +
+  geom_mosaic(aes(x = product(term, bad_loan), fill = term)) +
+                labs(title = 'f(term | bad_loan) f(bad_loan)')
+```
+
+```{r}
+library(readr)
+propina <- read_csv(here("Shiny/App propina/propina.csv"))
+pl1 <- propina %>% 
+  ggplot(aes(y = total, x = propina )) +
+ geom_point() + theme(aspect.ratio = 1)
+ggplotly(pl1)
+
+```
+
+```{r}
+pl2 <- propina %>%
+ggplot(aes(y = total, x = dia )) +
+ geom_boxplot()
+ggplotly(pl2)
+```
+
+```{r}
+library(plotly)
+hi <- highlight_key(propinas)
+pl2 <- ggplot(hi, aes(y = total, x = propina )) + geom_point()
+hi2 <- highlight(p = ggplotly(pl2), on = "plotly_selected")
+crosstalk::bscols(hi2, DT::datatable(hi))
+```
+```{r}
+download.file("http://thematicmapping.org/downloads/TM_WORLD_BORDERS_SIMPL-0.3.zip", destfile = "DATA/world_shape_file.zip")
+system("unzip DATA/world_shape_file.zip")
+
+library(sf)
+
+my_sf <- read_sf(
+  paste0(getwd(), "/DATA/world_shape_file/TM_WORLD_BORDERS_SIMPL-0.3.shp")
+)
+
+
+africa <- my_sf[my_sf$REGION == 2, ]
+
+plot(st_geometry(africa), xlim = c(-20, 60), ylim = c(-40, 40))
+```
+
