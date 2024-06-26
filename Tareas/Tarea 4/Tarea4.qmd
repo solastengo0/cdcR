@@ -178,3 +178,9 @@ shinyApp(ui = ui, server = server)
 
 ```
 
+Mire la shiny [acá](https://solastengo0.shinyapps.io/Tarea4/)
+
+\fbox{\begin{minipage}{45em}
+\textbf{Resumen tarea 3:}
+Falta el link, probé local y en el servidor de shiny y esta ok. 95/100.
+\end{minipage}}
